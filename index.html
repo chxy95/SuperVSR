@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SuperVSR · Real-Time 4K Video Restoration on Consumer GPUs</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #131823;
+    --panel2: #192131;
+    --border: #263147;
+    --text: #e6edf7;
+    --muted: #8ea0bc;
+    --accent: #38bdf8;
+    --accent2: #22c55e;
+    --amber: #f59e0b;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.45;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(11, 14, 20, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 11px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
+  .brand .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .pill-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: var(--panel2); border: 1px solid var(--border); color: var(--text);
+  }
+  .pill-badge.green { border-color: rgba(34,197,94,0.45); color: #4ade80; }
+  .pill-badge.blue { border-color: rgba(56,189,248,0.45); color: #7dd3fc; }
+  .pill-badge.red { border-color: rgba(248,113,113,0.45); color: #fca5a5; }
+  .pill-badge.amber { border-color: rgba(245,158,11,0.45); color: #fcd34d; }
+
+  .btn {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    padding: 6px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s; user-select: none;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn:hover { border-color: var(--accent); color: #fff; }
+  .btn.active { background: rgba(56,189,248,0.18); border-color: var(--accent); color: #7dd3fc; }
+  .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .btn.primary:hover { background: #0369a1; }
+  .lang-btn {
+    background: rgba(56,189,248,0.1); border-color: rgba(56,189,248,0.45); color: #7dd3fc;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+  }
+
+  .container { max-width: 1720px; margin: 0 auto; padding: 12px 18px 40px; }
+
+  .hero-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px;
+  }
+  @media (max-width: 1020px) { .hero-strip { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .hero-strip { grid-template-columns: 1fr; } }
+  .hero-card {
+    background: linear-gradient(135deg, rgba(25,33,49,0.96), rgba(19,24,35,0.96));
+    border: 1px solid var(--border); border-radius: 11px; padding: 10px 13px;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .hero-card.hi-green { border-color: rgba(34,197,94,0.38); }
+  .hero-card.hi-blue { border-color: rgba(56,189,248,0.38); }
+  .hero-card.hi-amber { border-color: rgba(245,158,11,0.35); }
+  .hero-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .hero-val { font-size: 16px; font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #f8fafc; }
+  .hero-val.green { color: #4ade80; }
+  .hero-val.blue { color: #7dd3fc; }
+  .hero-val.amber { color: #fcd34d; }
+  .hero-desc { font-size: 11.5px; color: var(--muted); }
+
+  .filterbar {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 9px 14px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .filter-label { font-size: 12px; color: var(--muted); margin-right: 2px; font-weight: 600; }
+  .search-input {
+    background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    padding: 6px 11px; border-radius: 8px; font-size: 12.5px; width: 210px; outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+
+  .workspace { display: grid; grid-template-columns: 355px 1fr; gap: 14px; align-items: start; }
+  .workspace.wide { grid-template-columns: 1fr; }
+  .workspace.wide .sidebar { display: none; }
+  @media (max-width: 1180px) { .workspace { grid-template-columns: 1fr; } }
+
+  .sidebar {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    max-height: calc(100vh - 170px); overflow-y: auto; padding: 8px;
+  }
+  .clip-item {
+    display: flex; gap: 10px; padding: 8px; border-radius: 9px; cursor: pointer;
+    border: 1px solid transparent; transition: all 0.14s; margin-bottom: 6px; align-items: center;
+  }
+  .clip-item:hover { background: rgba(255,255,255,0.03); border-color: var(--border); }
+  .clip-item.selected { background: rgba(56,189,248,0.12); border-color: var(--accent); }
+  .clip-thumb-wrap {
+    position: relative; width: 96px; height: 54px; flex-shrink: 0; border-radius: 6px;
+    overflow: hidden; background: #000; border: 1px solid #263147;
+  }
+  .clip-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .clip-scale-tag {
+    position: absolute; top: 3px; left: 3px; font-size: 10px; font-weight: 800;
+    padding: 1px 5px; border-radius: 4px; background: rgba(2,132,199,0.92); color: #fff;
+  }
+  .clip-dur {
+    position: absolute; bottom: 3px; right: 3px; font-size: 10px; font-weight: 700;
+    padding: 1px 4px; border-radius: 4px; background: rgba(0,0,0,0.78); color: #e2e8f0;
+  }
+  .clip-meta { flex: 1; min-width: 0; }
+  .clip-title { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clip-res { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .clip-mini-stats { display: flex; gap: 6px; margin-top: 4px; font-size: 10.5px; flex-wrap: wrap; align-items: center; }
+  .mini-fps { color: #4ade80; font-weight: 700; }
+  .mini-udm { color: #fca5a5; font-weight: 700; }
+  .mini-feat { color: #fcd34d; font-weight: 700; }
+
+  .stage-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; display: flex; flex-direction: column; gap: 11px;
+  }
+  .stage-card:fullscreen {
+    background: #05070b; border: none; border-radius: 0; padding: 10px 16px;
+    width: 100vw; height: 100vh; overflow-y: auto; justify-content: space-between;
+  }
+  .stage-card:fullscreen .curtain-stage { max-height: calc(100vh - 205px); }
+  .stage-card:fullscreen .sbs-pane { max-height: calc(100vh - 220px); }
+
+  .stage-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .stage-title { font-size: 16px; font-weight: 800; }
+  .stage-sub { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+  .stage-controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .viewport-shell {
+    position: relative; width: 100%; background: #040609; border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; user-select: none;
+  }
+  .loading-pill {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    z-index: 25; display: inline-flex; align-items: center; gap: 9px;
+    padding: 8px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    background: rgba(11,14,20,0.88); color: #e2e8f0; border: 1px solid rgba(56,189,248,0.5);
+    backdrop-filter: blur(6px); box-shadow: 0 6px 24px rgba(0,0,0,0.65);
+    pointer-events: none; transition: opacity 0.2s;
+  }
+  .loading-pill.hidden { opacity: 0; display: none !important; }
+  .spinner {
+    width: 15px; height: 15px; border-radius: 50%;
+    border: 2px solid rgba(56,189,248,0.25); border-top-color: #38bdf8;
+    animation: spin 0.75s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .curtain-stage {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 74vh; margin: 0 auto; overflow: hidden;
+    background: #000; cursor: grab;
+  }
+  .curtain-stage.panning { cursor: grabbing; }
+  .curtain-layer { position: absolute; inset: 0; overflow: hidden; }
+  .curtain-layer video {
+    width: 100%; height: 100%; object-fit: contain; transform-origin: center center; pointer-events: none;
+    will-change: transform;
+  }
+  .curtain-divider {
+    position: absolute; top: 0; bottom: 0; width: 2px; background: #fff;
+    box-shadow: 0 0 12px rgba(0,0,0,0.95); z-index: 15; cursor: ew-resize;
+  }
+  .curtain-knob {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 34px; height: 34px; border-radius: 50%; background: rgba(15,23,42,0.92);
+    border: 2px solid #fff; color: #fff; font-size: 12px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,0.65);
+  }
+  .overlay-tag {
+    position: absolute; top: 10px; z-index: 12; padding: 4px 10px; border-radius: 6px;
+    font-size: 12px; font-weight: 700; background: rgba(11,14,20,0.82); border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(4px); pointer-events: none;
+  }
+  .overlay-tag.left { left: 10px; color: #e2e8f0; }
+  .overlay-tag.right { right: 10px; color: #4ade80; border-color: rgba(74,222,128,0.45); }
+  .zoom-hud {
+    position: absolute; bottom: 10px; right: 10px; z-index: 14; padding: 3px 8px; border-radius: 6px;
+    font-size: 11px; font-family: ui-monospace, monospace; font-weight: 700;
+    background: rgba(11,14,20,0.8); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); pointer-events: none;
+  }
+
+  .sbs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; background: #040609; }
+  @media (max-width: 900px) { .sbs-grid { grid-template-columns: 1fr; } }
+  .sbs-pane {
+    position: relative; background: #000; border-radius: 8px; overflow: hidden;
+    aspect-ratio: 16 / 9; border: 1px solid #1e293b; cursor: grab;
+  }
+  .sbs-pane.panning { cursor: grabbing; }
+  .sbs-pane video { width: 100%; height: 100%; object-fit: contain; transform-origin: center center; display: block; pointer-events: none; }
+  .sbs-label {
+    position: absolute; top: 8px; left: 8px; z-index: 5; font-size: 11.5px; font-weight: 700;
+    padding: 3px 8px; border-radius: 6px; background: rgba(11,14,20,0.85); border: 1px solid rgba(255,255,255,0.16);
+    pointer-events: none;
+  }
+
+  .transport {
+    display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 7px 11px;
+  }
+  .scrubber { flex: 1; min-width: 180px; accent-color: var(--accent); cursor: pointer; }
+  .timecode { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); min-width: 145px; text-align: right; }
+
+  .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  @media (max-width: 1000px) { .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
+  .metric-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
+  .metric-box.g5090 { border-color: rgba(34,197,94,0.38); background: linear-gradient(180deg, rgba(34,197,94,0.08), var(--panel2)); }
+  .metric-box.g4080 { border-color: rgba(96,165,250,0.38); background: linear-gradient(180deg, rgba(96,165,250,0.08), var(--panel2)); }
+  .metric-head { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 5px; display: flex; justify-content: space-between; }
+  .metric-big { font-size: 17px; font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .metric-big.green { color: #4ade80; }
+  .metric-big.blue { color: #93c5fd; }
+  .metric-detail { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  .table-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; padding: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  th { color: var(--muted); font-weight: 700; font-size: 11.5px; background: var(--panel2); position: sticky; top: 0; }
+  tr:hover td { background: rgba(56,189,248,0.06); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .hidden { display: none !important; }
+  .kbd {
+    font-family: ui-monospace, monospace; font-size: 10px; padding: 1px 5px;
+    border-radius: 4px; background: #0f172a; border: 1px solid #334155; color: #cbd5e1;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <h1 id="brandTitle">SuperVSR · 消费级显卡实时 4K 视频复原</h1>
+    <div class="sub" id="modelSubtitle">加载中...</div>
+  </div>
+  <div class="top-actions">
+    <span class="pill-badge green" id="statTotal">25 个样片</span>
+    <span class="pill-badge red" id="statUdm">5 个重退化基准</span>
+    <button class="btn lang-btn" id="btnLang" title="Switch Chinese / English">EN / 中文</button>
+    <button class="btn" id="btnToggleHero">▴ 收起概览</button>
+    <button class="btn" id="btnToggleSidebar">◀ 隐藏列表</button>
+    <button class="btn active" id="btnViewStage">对比播放器</button>
+    <button class="btn" id="btnViewTable">全量性能总表</button>
+    <a class="btn primary" href="https://github.com/chxy95/SuperVSR" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</div>
+
+<div class="container">
+  <div class="hero-strip" id="heroStrip">
+    <div class="hero-card hi-green">
+      <div class="hero-label" id="hLbl1">4K UHD (×2 / ×3 / ×4)</div>
+      <div class="hero-val green">24.5 – 25.2 FPS</div>
+      <div class="hero-desc" id="hDesc1">RTX 5090 单卡实测 · 显存仅 12.4 – 14.0 GiB</div>
+    </div>
+    <div class="hero-card hi-blue">
+      <div class="hero-label" id="hLbl2">1080p / 720p HD</div>
+      <div class="hero-val blue">29.6 – 70.4 FPS</div>
+      <div class="hero-desc" id="hDesc2">高速实时处理 · 覆盖 ×4 超分与 ×1 去噪修复</div>
+    </div>
+    <div class="hero-card hi-amber">
+      <div class="hero-label" id="hLbl3">Any-Scale · Stable</div>
+      <div class="hero-val amber">×1 – ×4 & 16:9 / 4:3</div>
+      <div class="hero-desc" id="hDesc3">任意倍率与常见画幅自适应 · 细节锐利、长片零闪烁</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-label" id="hLbl4">RTX 4080 16GB Ready</div>
+      <div class="hero-val">10.8 – 34.3 FPS</div>
+      <div class="hero-desc" id="hDesc4">单张消费级 16GB 显卡可用（4K ≤12.6 GiB / 1080p ≤11.4 GiB）</div>
+    </div>
+  </div>
+
+  <div class="filterbar">
+    <div class="filter-group" id="scaleFilters">
+      <span class="filter-label" id="lblScale">倍率:</span>
+      <button class="btn active" data-scale="all" id="fltScaleAll">全部</button>
+      <button class="btn" data-scale="x4" id="fltScaleX4">×4 超分</button>
+      <button class="btn" data-scale="x3" id="fltScaleX3">×3 超分</button>
+      <button class="btn" data-scale="x2" id="fltScaleX2">×2 超分</button>
+      <button class="btn" data-scale="x1" id="fltScaleX1">×1 去噪修复</button>
+    </div>
+    <div class="filter-group">
+      <button class="btn" id="fltFeatured">★ 精选推荐</button>
+      <button class="btn" id="fltUdm">UDM10 / 重退化</button>
+      <button class="btn" id="fltShort">短片 (2–4.5s)</button>
+      <button class="btn" id="fltLong">长片 (5–8s)</button>
+      <input class="search-input" id="searchBox" type="text" placeholder="搜索片名 / 分辨率..." />
+    </div>
+  </div>
+
+  <div class="workspace" id="stageWorkspace">
+    <div class="sidebar" id="clipList"></div>
+
+    <div class="stage-card" id="stageCard">
+      <div class="stage-header">
+        <div>
+          <div class="stage-title" id="curTitle">-</div>
+          <div class="stage-sub" id="curSub"></div>
+        </div>
+        <div style="display:flex; gap:7px; align-items:center; flex-wrap:wrap;">
+          <button class="btn" id="btnPrevClip">← 上一片</button>
+          <button class="btn" id="btnNextClip">下一片 →</button>
+          <button class="btn" id="btnFullscreen" title="Fullscreen (F)">⛶ 全屏对比</button>
+        </div>
+      </div>
+
+      <div class="stage-controls">
+        <div class="filter-group">
+          <span class="filter-label" id="lblMode">模式:</span>
+          <button class="btn active" id="modeCurtain">拉帘对比</button>
+          <button class="btn" id="modeSBS">并排同步</button>
+          <button class="btn" id="modeSingle">闪切 (1/2)</button>
+        </div>
+        <div class="filter-group" id="curtainSidePick">
+          <span class="filter-label" id="lblLeft">左侧:</span>
+          <button class="btn active" data-side="left" data-src="input" id="btnLIn">输入原片</button>
+          <button class="btn" data-side="left" data-src="supervsr">SuperVSR</button>
+          <span class="filter-label" style="margin-left:6px;" id="lblRight">右侧:</span>
+          <button class="btn" data-side="right" data-src="input" id="btnRIn">输入原片</button>
+          <button class="btn active" data-side="right" data-src="supervsr">SuperVSR</button>
+          <button class="btn" id="btnSwapSides">⇄ 互换</button>
+        </div>
+        <div class="filter-group hidden" id="singlePick">
+          <button class="btn" id="sing1">1: 输入原片</button>
+          <button class="btn active" id="sing2">2: SuperVSR</button>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label" id="lblZoom">缩放:</span>
+          <button class="btn active" data-zoom="1">1×</button>
+          <button class="btn" data-zoom="2">2×</button>
+          <button class="btn" data-zoom="4">4×</button>
+          <button class="btn" id="btnResetZoom">重置</button>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label" id="lblRate">倍速:</span>
+          <button class="btn" data-rate="0.25">0.25×</button>
+          <button class="btn" data-rate="0.5">0.5×</button>
+          <button class="btn active" data-rate="1">1×</button>
+        </div>
+      </div>
+
+      <div class="viewport-shell" id="viewportShell">
+        <div class="loading-pill hidden" id="loadingPill">
+          <span class="spinner"></span>
+          <span id="loadingText">正在缓冲高清视频...</span>
+        </div>
+
+        <div class="curtain-stage" id="curtainStage">
+          <div class="curtain-layer" id="layerBase">
+            <video id="vidRight" muted playsinline preload="auto"></video>
+          </div>
+          <div class="curtain-layer" id="layerTop">
+            <video id="vidLeft" muted playsinline preload="auto"></video>
+          </div>
+          <div class="curtain-divider" id="curtainDivider" style="left:50%;">
+            <div class="curtain-knob">⇄</div>
+          </div>
+          <div class="overlay-tag left" id="tagLeft">输入原片</div>
+          <div class="overlay-tag right" id="tagRight">SuperVSR</div>
+          <div class="zoom-hud" id="zoomHud">1.0× · 滚轮缩放 · 拖拽平移</div>
+        </div>
+
+        <div class="sbs-grid hidden" id="sbsStage">
+          <div class="sbs-pane" id="sbsPaneIn">
+            <div class="sbs-label" id="sbsLblIn">输入原片</div>
+            <video id="sbsIn" muted playsinline preload="auto"></video>
+          </div>
+          <div class="sbs-pane" id="sbsPaneSr">
+            <div class="sbs-label" id="sbsLblSr" style="color:#4ade80;">SuperVSR</div>
+            <video id="sbsSr" muted playsinline preload="auto"></video>
+          </div>
+        </div>
+      </div>
+
+      <div class="transport">
+        <button class="btn primary" id="btnPlay">▶ 播放</button>
+        <button class="btn" id="btnStepBack" title="Prev Frame (←)">⏮ -1帧</button>
+        <button class="btn" id="btnStepFwd" title="Next Frame (→)">+1帧 ⏭</button>
+        <input type="range" class="scrubber" id="scrubber" min="0" max="1000" value="0" />
+        <div class="timecode" id="timecode">0.00s / 0.00s · F0/0</div>
+        <span style="font-size:11px;color:var(--muted);" id="kbdHint">
+          <span class="kbd">Space</span> 播/停 · <span class="kbd">F</span> 全屏 · <span class="kbd">1/2</span> 闪切 · 滚轮放大
+        </span>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-head"><span id="mHeadRes">输入 → 输出分辨率</span><span id="mScaleBadge">-</span></div>
+          <div class="metric-big" id="mRes">-</div>
+          <div class="metric-detail" id="mResDetail">-</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-head"><span id="mHeadScene">输出规格与场景</span><span id="mDurBadge">-</span></div>
+          <div class="metric-big" id="mTier" style="font-size:15px;">-</div>
+          <div class="metric-detail" id="mSceneDetail">-</div>
+        </div>
+        <div class="metric-box g5090">
+          <div class="metric-head"><span id="mHead5090">RTX 5090 单卡实测</span><span style="color:#4ade80;" id="mTag5090">独占单卡</span></div>
+          <div class="metric-big green" id="m5090Main">-</div>
+          <div class="metric-detail" id="m5090Sub">-</div>
+        </div>
+        <div class="metric-box g4080">
+          <div class="metric-head"><span id="mHead4080">RTX 4080 16GB 预估</span><span style="color:#93c5fd;" id="mTag4080">硬件校准</span></div>
+          <div class="metric-big blue" id="m4080Main">-</div>
+          <div class="metric-detail" id="m4080Sub">-</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap hidden" id="tableView">
+    <table>
+      <thead>
+        <tr>
+          <th id="thScale">倍率</th>
+          <th id="thTitle">样片标题</th>
+          <th id="thIn">输入分辨率</th>
+          <th id="thOut">输出分辨率</th>
+          <th id="thDur">时长 / 帧数</th>
+          <th id="th5090Fps">RTX 5090 稳态 FPS</th>
+          <th id="th5090Wall">RTX 5090 整片 FPS</th>
+          <th id="th5090Mem">RTX 5090 显存</th>
+          <th id="th4080Fps">RTX 4080 预估 FPS</th>
+          <th id="th4080Mem">RTX 4080 预估显存</th>
+          <th id="thAct">操作</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="manifest.js?v=20261209c"></script>
+<script>
+(async function() {
+  let manifest = window.SHOWCASE_MANIFEST;
+  if (!manifest) {
+    try { manifest = await (await fetch("manifest.json")).json(); }
+    catch (e) { document.getElementById("modelSubtitle").textContent = "Failed to load manifest.js / manifest.json"; return; }
+  }
+
+  const FEATURED_IDS = new Set([
+    "x4_scenic_540to4k",
+    "x4_real4x3_001_480to1920",
+    "x4_udm10_002_heavy",
+    "x4_mcl_src03_270to1080",
+    "x3_mcl_src10_720to4k",
+    "x2_portrait_1080to4k",
+    "x2_landscape_1080to4k",
+    "x1_1080p_mcl_src27_noisy",
+  ]);
+  const FEATURED_PRIORITY = {
+    "x4_scenic_540to4k": 0,
+    "x4_real4x3_001_480to1920": 1,
+    "x4_udm10_002_heavy": 2,
+    "x4_mcl_src03_270to1080": 3,
+    "x4_real4x3_002_480to1920": 4,
+    "x4_videolq_003_heavy": 5,
+    "x3_mcl_src10_720to4k": 0,
+    "x2_portrait_1080to4k": 0,
+    "x2_landscape_1080to4k": 1,
+    "x1_1080p_mcl_src27_noisy": 0,
+  };
+
+  const EN_TITLES = {
+    "x4_scenic_540to4k": ["Scenic Long Take · 540p→4K ×4 (6.0s)", "4K Scenic ×4"],
+    "x4_real4x3_001_480to1920": ["Classic 4:3 Footage 001 · 480p→1920p ×4 (3.6s)", "4:3 Real-World ×4"],
+    "x4_real4x3_002_480to1920": ["Classic 4:3 Footage 002 · 480p→1920p ×4 (3.6s)", "4:3 Real-World ×4"],
+    "x4_udm10_000_heavy": ["UDM10_000 Heavy Degradation · 176p→704p ×4 (2.0s)", "UDM10 Heavy ×4"],
+    "x4_udm10_001_heavy": ["UDM10_001 Heavy Degradation · 176p→704p ×4 (2.0s)", "UDM10 Heavy ×4"],
+    "x4_udm10_002_heavy": ["UDM10_002 Building & Text · 176p→704p ×4 (2.0s)", "UDM10 Heavy ×4"],
+    "x4_udm10_008_heavy": ["UDM10_008 Portrait & Camera · 176p→704p ×4 (2.0s)", "UDM10 Heavy ×4"],
+    "x4_videolq_003_heavy": ["VideoLQ_003 Real Heavy Degradation · 240p→960p ×4 (3.6s)", "VideoLQ Real ×4"],
+    "x4_mcl_src03_270to1080": ["MCL-JCV videoSRC03 · 270p→1080p ×4 (4.8s)", "MCL-JCV ×4"],
+    "x4_mcl_src10_270to1080": ["MCL-JCV videoSRC10 · 270p→1080p ×4 (4.8s)", "MCL-JCV ×4"],
+    "x4_mcl_src12_270to1080": ["MCL-JCV videoSRC12 · 270p→1080p ×4 (4.8s)", "MCL-JCV ×4"],
+    "x4_mcl_src19_270to1080": ["MCL-JCV videoSRC19 · 270p→1080p ×4 (4.8s)", "MCL-JCV ×4"],
+    "x4_mcl_src22_270to1080": ["MCL-JCV videoSRC22 · 270p→1080p ×4 (4.9s)", "MCL-JCV ×4"],
+    "x4_mcl_src27_270to1080": ["MCL-JCV videoSRC27 · 270p→1080p ×4 (4.8s)", "MCL-JCV ×4"],
+    "x3_mcl_src10_720to4k": ["MCL-JCV videoSRC10 · 720p→4K ×3 (4.8s)", "4K ×3 Upscaling"],
+    "x2_portrait_1080to4k": ["Portrait Close-up · 1080p→4K ×2 (6.7s)", "4K Portrait ×2"],
+    "x2_landscape_1080to4k": ["Nature Landscape Long Take · 1080p→4K ×2 (8.0s)", "4K Long Take ×2"],
+    "x2_scene_a_1080to4k": ["Real-World Scene A · 1080p→4K ×2 (3.6s)", "4K Scene ×2"],
+    "x2_scene_b_1080to4k": ["Real-World Scene B · 1080p→4K ×2 (3.6s)", "4K Scene ×2"],
+    "x2_scene_720to1440": ["Real-World Scene · 720p→1440p ×2 (3.0s)", "2K Variable Res"],
+    "x1_1080p_mcl_src27_noisy": ["MCL-JCV videoSRC27 · 1080p×1 Denoise (4.8s)", "1080p×1 Denoise"],
+    "x1_cinema_dark_1080p": ["Cinema Dark Scene · 1080p×1 Restore (2.5s)", "1080p Dark Restore"],
+    "x1_cinema_detail_1080p": ["Cinema High-Detail · 1080p×1 Restore (2.5s)", "1080p Detail Restore"],
+    "x1_720p_mcl_src15_noisy": ["MCL-JCV videoSRC15 · 720p×1 Heavy Noise & Compression (4.8s)", "720p×1 Denoise"],
+    "x1_720p_mcl_src21_noisy": ["MCL-JCV videoSRC21 · 720p×1 Noise & Blur Restore (4.9s)", "720p×1 Denoise"],
+  };
+
+  const I18N = {
+    zh: {
+      title: "SuperVSR · 消费级显卡实时 4K 视频复原",
+      subtitle: "实时 4K / 1080p 多倍率视频增强 · RTX 5090 单卡实测 + RTX 4080 16GB 硬件预估",
+      statTotal: n => `${n} 个样片`,
+      statUdm: n => `${n} 个重退化基准`,
+      heroHide: "▴ 收起概览", heroShow: "▾ 展开概览",
+      sideHide: "◀ 隐藏列表", sideShow: "▶ 显示列表",
+      viewStage: "对比播放器", viewTable: "全量性能总表",
+      hDesc1: "RTX 5090 单卡实测 · 显存仅 12.4 – 14.0 GiB",
+      hDesc2: "高速实时处理 · 覆盖 ×4 超分与 ×1 去噪修复",
+      hDesc3: "任意倍率与常见画幅自适应 · 细节锐利、长片零闪烁",
+      hDesc4: "单张消费级 16GB 显卡可用（4K ≤12.6 GiB / 1080p ≤11.4 GiB）",
+      lblScale: "倍率:", all: "全部", x4: "×4 超分", x3: "×3 超分", x2: "×2 超分", x1: "×1 去噪修复",
+      fltFeat: "★ 精选推荐", fltUdm: "UDM10 / 重退化", fltShort: "短片 (2–4.5s)", fltLong: "长片 (5–8s)",
+      searchPh: "搜索片名 / 分辨率...",
+      prevClip: "← 上一片", nextClip: "下一片 →", fsEnter: "⛶ 全屏对比", fsExit: "✕ 退出全屏",
+      lblMode: "模式:", modeCurtain: "拉帘对比", modeSBS: "并排同步", modeSingle: "闪切 (1/2)",
+      lblLeft: "左侧:", lblRight: "右侧:", srcInput: "输入原片", swap: "⇄ 互换",
+      sing1: "1: 输入原片", sing2: "2: SuperVSR",
+      lblZoom: "缩放:", reset: "重置", lblRate: "倍速:",
+      play: "▶ 播放", pause: "⏸ 暂停", stepBack: "⏮ -1帧", stepFwd: "+1帧 ⏭",
+      loading: "正在缓冲高清视频...",
+      zoomHud: z => `${z.toFixed(1)}× · 滚轮缩放 · 拖拽平移`,
+      kbdHint: `<span class="kbd">Space</span> 播/停 · <span class="kbd">F</span> 全屏 · <span class="kbd">1/2</span> 闪切 · 滚轮放大`,
+      mHeadRes: "输入 → 输出分辨率", mHeadScene: "输出规格与场景",
+      mHead5090: "RTX 5090 单卡实测", mTag5090: "独占单卡",
+      mHead4080: "RTX 4080 16GB 预估", mTag4080: "硬件校准",
+      short: "短片", long: "长片", featuredTag: "★精选", heavyTag: "重退化",
+      framesUnit: "帧", noMatch: "无匹配样片", compareBtn: "对比",
+      resDetail: c => `时长 ${c.duration_s.toFixed(2)}s · 共 ${c.frames} 帧 @ ${c.fps_src}fps`,
+      sceneDetail: c => `${clipCat(c)} · 时序稳定无闪烁`,
+      sub5090: c => `整片实测 ${c.rtx5090.clip_fps} FPS (${c.rtx5090.wall_s}s) · 峰值显存 ${c.rtx5090.peak_vram_gb}G · ${c.rtx5090.watts}W`,
+      sub4080: c => `整片约 ${c.rtx4080_est.clip_fps} FPS · 消费级 16GB 显存充裕`,
+      th: ["倍率", "样片标题", "输入分辨率", "输出分辨率", "时长 / 帧数", "RTX 5090 稳态 FPS", "RTX 5090 整片 FPS", "RTX 5090 显存", "RTX 4080 预估 FPS", "RTX 4080 预估显存", "操作"],
+    },
+    en: {
+      title: "SuperVSR · Real-Time 4K Video Restoration on Consumer GPUs",
+      subtitle: "Real-Time 4K / 1080p Any-Scale Video Enhancement · Single RTX 5090 Measured + RTX 4080 16GB Estimated",
+      statTotal: n => `${n} Clips`,
+      statUdm: n => `${n} Heavy-Degradation`,
+      heroHide: "▴ Highlights", heroShow: "▾ Highlights",
+      sideHide: "◀ Hide List", sideShow: "▶ Show List",
+      viewStage: "Compare Player", viewTable: "Benchmark Table",
+      hDesc1: "Single RTX 5090 measured · 12.4 – 14.0 GiB VRAM",
+      hDesc2: "High-throughput real-time processing · ×4 SR & ×1 denoising",
+      hDesc3: "Adaptive scales & 16:9 / 4:3 ratios · Sharp detail, flicker-free",
+      hDesc4: "Fits consumer 16GB GPUs safely (4K ≤12.6 GiB / 1080p ≤11.4 GiB)",
+      lblScale: "Scale:", all: "All", x4: "×4 SR", x3: "×3 SR", x2: "×2 SR", x1: "×1 Denoise",
+      fltFeat: "★ Featured", fltUdm: "UDM10 / Heavy", fltShort: "Short (2–4.5s)", fltLong: "Long (5–8s)",
+      searchPh: "Search title / resolution...",
+      prevClip: "← Prev", nextClip: "Next →", fsEnter: "⛶ Fullscreen", fsExit: "✕ Exit Fullscreen",
+      lblMode: "Mode:", modeCurtain: "Curtain Wipe", modeSBS: "Side-by-Side", modeSingle: "Flash (1/2)",
+      lblLeft: "Left:", lblRight: "Right:", srcInput: "Input", swap: "⇄ Swap",
+      sing1: "1: Input", sing2: "2: SuperVSR",
+      lblZoom: "Zoom:", reset: "Reset", lblRate: "Speed:",
+      play: "▶ Play", pause: "⏸ Pause", stepBack: "⏮ -1f", stepFwd: "+1f ⏭",
+      loading: "Buffering HD video...",
+      zoomHud: z => `${z.toFixed(1)}× · Wheel Zoom · Drag Pan`,
+      kbdHint: `<span class="kbd">Space</span> Play/Pause · <span class="kbd">F</span> Fullscreen · <span class="kbd">1/2</span> Flash · Wheel Zoom`,
+      mHeadRes: "Input → Output Resolution", mHeadScene: "Output Tier & Scene",
+      mHead5090: "RTX 5090 Measured", mTag5090: "Single GPU",
+      mHead4080: "RTX 4080 16GB Est.", mTag4080: "Calibrated Est.",
+      short: "Short", long: "Long", featuredTag: "★Featured", heavyTag: "Heavy",
+      framesUnit: "f", noMatch: "No matching clips", compareBtn: "Compare",
+      resDetail: c => `Duration ${c.duration_s.toFixed(2)}s · ${c.frames} frames @ ${c.fps_src}fps`,
+      sceneDetail: c => `${clipCat(c)} · Temporally Stable`,
+      sub5090: c => `Whole-clip ${c.rtx5090.clip_fps} FPS (${c.rtx5090.wall_s}s) · Peak VRAM ${c.rtx5090.peak_vram_gb}G · ${c.rtx5090.watts}W`,
+      sub4080: c => `Clip est. ~${c.rtx4080_est.clip_fps} FPS · Consumer 16GB VRAM ready`,
+      th: ["Scale", "Clip Title", "Input Res", "Output Res", "Duration / Frames", "RTX 5090 FPS", "RTX 5090 Clip FPS", "RTX 5090 VRAM", "RTX 4080 Est. FPS", "RTX 4080 Est. VRAM", "Action"],
+    }
+  };
+
+  let lang = "zh";
+  try {
+    const saved = localStorage.getItem("supervsr_lang");
+    if (saved === "zh" || saved === "en") lang = saved;
+    else if (navigator.language && !navigator.language.toLowerCase().startsWith("zh")) lang = "en";
+  } catch (_) {}
+
+  const SCALE_ORDER = { x4: 0, x3: 1, x2: 2, x1: 3 };
+  const clips = (manifest.clips || []).slice().sort((a, b) => {
+    const oa = SCALE_ORDER[a.scale] ?? 9;
+    const ob = SCALE_ORDER[b.scale] ?? 9;
+    if (oa !== ob) return oa - ob;
+    const pa = FEATURED_PRIORITY[a.id] ?? 99;
+    const pb = FEATURED_PRIORITY[b.id] ?? 99;
+    return pa - pb;
+  });
+
+  let filterScale = "all", onlyFeatured = false, onlyUdm = false, onlyDur = null, searchQ = "";
+  let viewMode = "curtain", leftSource = "input", rightSource = "supervsr", singleWhich = "supervsr";
+  let zoom = 1, panX = 0, panY = 0, splitPct = 50, playbackRate = 1;
+  let isPlaying = false, userScrubbing = false, heroHidden = false;
+  let currentId = clips.length ? clips[0].id : null;
+  let filteredClips = [...clips];
+
+  const $ = id => document.getElementById(id);
+  const vidLeft = $("vidLeft"), vidRight = $("vidRight");
+  const sbsIn = $("sbsIn"), sbsSr = $("sbsSr");
+  const allVideos = [vidLeft, vidRight, sbsIn, sbsSr];
+
+  function t() { return I18N[lang]; }
+  function clipTitle(c) { return (lang === "en" && EN_TITLES[c.id]) ? EN_TITLES[c.id][0] : c.title; }
+  function clipCat(c) { return (lang === "en" && EN_TITLES[c.id]) ? EN_TITLES[c.id][1] : c.category; }
+  function outputTier(c) {
+    const h = c.out_wh[1], w = c.out_wh[0];
+    if (w >= 3840 || h >= 2160) return "4K UHD (2160p)";
+    if (h >= 1920) return "4:3 Ultra-HD (1920p)";
+    if (h >= 1440) return "2K QHD (1440p)";
+    if (h >= 1080) return "Full HD (1080p)";
+    return `HD (${h}p)`;
+  }
+
+  function getActiveVideos() {
+    if (viewMode === "sbs") return [sbsIn, sbsSr];
+    if (viewMode === "single") return [vidRight];
+    return [vidRight, vidLeft];
+  }
+  function getMasterVideo() { return getActiveVideos()[0]; }
+
+  function updateLoadingState() {
+    const vids = getActiveVideos();
+    const loading = vids.some(v => v.getAttribute("src") && v.readyState < 3);
+    $("loadingPill").classList.toggle("hidden", !loading);
+  }
+  for (const v of allVideos) {
+    v.addEventListener("loadstart", updateLoadingState);
+    v.addEventListener("waiting", updateLoadingState);
+    v.addEventListener("canplay", updateLoadingState);
+    v.addEventListener("playing", updateLoadingState);
+    v.addEventListener("error", () => $("loadingPill").classList.add("hidden"));
+  }
+
+  function applyLanguage() {
+    const L = t();
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    $("brandTitle").textContent = L.title;
+    $("modelSubtitle").textContent = L.subtitle;
+    $("statTotal").textContent = L.statTotal(clips.length);
+    $("statUdm").textContent = L.statUdm(clips.filter(c => c.id.includes("udm") || c.id.includes("videolq")).length);
+    $("btnLang").textContent = lang === "zh" ? "EN / 中文" : "中文 / EN";
+    $("btnToggleHero").textContent = heroHidden ? L.heroShow : L.heroHide;
+    const isWide = $("stageWorkspace").classList.contains("wide");
+    $("btnToggleSidebar").textContent = isWide ? L.sideShow : L.sideHide;
+    $("btnViewStage").textContent = L.viewStage;
+    $("btnViewTable").textContent = L.viewTable;
+    $("hDesc1").textContent = L.hDesc1;
+    $("hDesc2").textContent = L.hDesc2;
+    $("hDesc3").textContent = L.hDesc3;
+    $("hDesc4").textContent = L.hDesc4;
+    $("lblScale").textContent = L.lblScale;
+    $("fltScaleAll").textContent = L.all;
+    $("fltScaleX4").textContent = L.x4;
+    $("fltScaleX3").textContent = L.x3;
+    $("fltScaleX2").textContent = L.x2;
+    $("fltScaleX1").textContent = L.x1;
+    $("fltFeatured").textContent = L.fltFeat;
+    $("fltUdm").textContent = L.fltUdm;
+    $("fltShort").textContent = L.fltShort;
+    $("fltLong").textContent = L.fltLong;
+    $("searchBox").placeholder = L.searchPh;
+    $("btnPrevClip").textContent = L.prevClip;
+    $("btnNextClip").textContent = L.nextClip;
+    $("btnFullscreen").textContent = document.fullscreenElement ? L.fsExit : L.fsEnter;
+    $("lblMode").textContent = L.lblMode;
+    $("modeCurtain").textContent = L.modeCurtain;
+    $("modeSBS").textContent = L.modeSBS;
+    $("modeSingle").textContent = L.modeSingle;
+    $("lblLeft").textContent = L.lblLeft;
+    $("lblRight").textContent = L.lblRight;
+    $("btnLIn").textContent = L.srcInput;
+    $("btnRIn").textContent = L.srcInput;
+    $("btnSwapSides").textContent = L.swap;
+    $("sing1").textContent = L.sing1;
+    $("sing2").textContent = L.sing2;
+    $("lblZoom").textContent = L.lblZoom;
+    $("btnResetZoom").textContent = L.reset;
+    $("lblRate").textContent = L.lblRate;
+    $("btnPlay").textContent = isPlaying ? L.pause : L.play;
+    $("btnStepBack").textContent = L.stepBack;
+    $("btnStepFwd").textContent = L.stepFwd;
+    $("loadingText").textContent = L.loading;
+    $("zoomHud").textContent = L.zoomHud(zoom);
+    $("kbdHint").innerHTML = L.kbdHint;
+    $("mHeadRes").textContent = L.mHeadRes;
+    $("mHeadScene").textContent = L.mHeadScene;
+    $("mHead5090").textContent = L.mHead5090;
+    $("mTag5090").textContent = L.mTag5090;
+    $("mHead4080").textContent = L.mHead4080;
+    $("mTag4080").textContent = L.mTag4080;
+    const thIds = ["thScale","thTitle","thIn","thOut","thDur","th5090Fps","th5090Wall","th5090Mem","th4080Fps","th4080Mem","thAct"];
+    thIds.forEach((id, i) => { $(id).textContent = L.th[i]; });
+    renderList(); renderTable();
+    if (currentId) refreshCurrentMetadataOnly();
+  }
+
+  function applyFilters() {
+    const q = searchQ.trim().toLowerCase();
+    filteredClips = clips.filter(c => {
+      if (filterScale !== "all" && c.scale !== filterScale) return false;
+      if (onlyFeatured && !FEATURED_IDS.has(c.id)) return false;
+      if (onlyUdm && !(c.id.includes("udm") || c.id.includes("videolq") || c.category.includes("重退化") || c.category.includes("去噪"))) return false;
+      if (onlyDur && c.duration_bucket !== onlyDur) return false;
+      if (q) {
+        const hay = `${c.title} ${clipTitle(c)} ${c.id} ${c.category} ${c.in_wh.join("x")} ${c.out_wh.join("x")} ${c.scale}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    renderList(); renderTable();
+    if (filteredClips.length && !filteredClips.some(c => c.id === currentId)) selectClip(filteredClips[0].id);
+  }
+
+  function renderList() {
+    const L = t();
+    const el = $("clipList"); el.innerHTML = "";
+    if (!filteredClips.length) {
+      el.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted);font-size:12.5px;">${L.noMatch}</div>`;
+      return;
+    }
+    for (const c of filteredClips) {
+      const div = document.createElement("div");
+      div.className = "clip-item" + (c.id === currentId ? " selected" : "");
+      const isUdm = c.id.includes("udm") || c.id.includes("videolq");
+      const isFeat = FEATURED_IDS.has(c.id);
+      const ttl = clipTitle(c);
+      div.innerHTML = `
+        <div class="clip-thumb-wrap">
+          <img src="${c.files.thumb}" loading="lazy" alt="${ttl}" />
+          <span class="clip-scale-tag">${c.scale.toUpperCase()}</span>
+          <span class="clip-dur">${c.duration_s.toFixed(1)}s</span>
+        </div>
+        <div class="clip-meta">
+          <div class="clip-title" title="${ttl}">${ttl}</div>
+          <div class="clip-res">${c.in_wh[0]}×${c.in_wh[1]} → ${c.out_wh[0]}×${c.out_wh[1]}</div>
+          <div class="clip-mini-stats">
+            <span class="mini-fps">5090: ${c.rtx5090.fps} FPS</span>
+            <span style="color:var(--muted);">${c.rtx5090.vram_gb}G</span>
+            ${isFeat ? `<span class="mini-feat">${L.featuredTag}</span>` : ''}
+            ${isUdm ? `<span class="mini-udm">${L.heavyTag}</span>` : ''}
+          </div>
+        </div>
+      `;
+      div.addEventListener("click", () => selectClip(c.id));
+      el.appendChild(div);
+    }
+  }
+
+  function renderTable() {
+    const L = t();
+    const tb = $("tableBody"); tb.innerHTML = "";
+    for (const c of filteredClips) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><span class="pill-badge blue">${c.scale.toUpperCase()}</span></td>
+        <td style="font-weight:600;max-width:300px;overflow:hidden;text-overflow:ellipsis;">${clipTitle(c)}</td>
+        <td class="mono">${c.in_wh[0]}×${c.in_wh[1]}</td>
+        <td class="mono">${c.out_wh[0]}×${c.out_wh[1]}</td>
+        <td class="mono">${c.duration_s.toFixed(2)}s / ${c.frames}f</td>
+        <td class="mono" style="color:#4ade80;font-weight:700;">${c.rtx5090.fps}</td>
+        <td class="mono" style="color:#86efac;">${c.rtx5090.clip_fps}</td>
+        <td class="mono">${c.rtx5090.vram_gb}G <span style="color:var(--muted);">(${c.rtx5090.peak_vram_gb}G)</span></td>
+        <td class="mono" style="color:#93c5fd;font-weight:700;">${c.rtx4080_est.fps}</td>
+        <td class="mono">${c.rtx4080_est.vram_gb}G</td>
+        <td><button class="btn" data-open="${c.id}">${L.compareBtn}</button></td>
+      `;
+      tr.querySelector("[data-open]").addEventListener("click", () => { showStageView(); selectClip(c.id); });
+      tb.appendChild(tr);
+    }
+  }
+
+  function clampPan() {
+    if (zoom <= 1) { panX = 0; panY = 0; return; }
+    const rect = $("curtainStage").getBoundingClientRect();
+    const maxX = (rect.width * (zoom - 1)) / 2;
+    const maxY = (rect.height * (zoom - 1)) / 2;
+    panX = Math.max(-maxX, Math.min(maxX, panX));
+    panY = Math.max(-maxY, Math.min(maxY, panY));
+  }
+
+  function applyTransform() {
+    clampPan();
+    const tf = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+    for (const v of allVideos) v.style.transform = tf;
+    $("zoomHud").textContent = t().zoomHud(zoom);
+    document.querySelectorAll("[data-zoom]").forEach(b => b.classList.toggle("active", Math.abs(parseFloat(b.dataset.zoom) - zoom) < 0.05));
+  }
+
+  function updateCurtainClip() {
+    const top = $("layerTop"), div = $("curtainDivider");
+    if (viewMode === "single") {
+      div.classList.add("hidden"); $("tagLeft").classList.add("hidden"); $("tagRight").classList.remove("hidden");
+      top.style.clipPath = "inset(0 100% 0 0)";
+      return;
+    }
+    div.classList.remove("hidden"); $("tagLeft").classList.remove("hidden"); $("tagRight").classList.remove("hidden");
+    div.style.left = `${splitPct}%`;
+    top.style.clipPath = `inset(0 ${100 - splitPct}% 0 0)`;
+  }
+
+  function pauseAll() {
+    isPlaying = false;
+    allVideos.forEach(v => { v.pause(); v.playbackRate = playbackRate; });
+    $("btnPlay").textContent = t().play;
+  }
+
+  async function playAllSynchronized() {
+    const vids = getActiveVideos();
+    const m = getMasterVideo();
+    if (!m) return;
+    updateLoadingState();
+    await Promise.all(vids.map(v => new Promise(res => {
+      if (v.readyState >= 2) return res();
+      const done = () => { v.removeEventListener("canplay", done); v.removeEventListener("error", done); res(); };
+      v.addEventListener("canplay", done); v.addEventListener("error", done);
+    })));
+    updateLoadingState();
+    const tNow = (m.duration && m.currentTime >= m.duration - 0.05) ? 0 : m.currentTime;
+    vids.forEach(v => { v.currentTime = tNow; v.playbackRate = playbackRate; });
+    isPlaying = true;
+    $("btnPlay").textContent = t().pause;
+    await Promise.all(vids.map(v => v.play().catch(() => {})));
+  }
+
+  function attachEndedHandler() {
+    allVideos.forEach(v => { v.onended = null; });
+    const m = getMasterVideo();
+    if (!m) return;
+    m.onended = () => {
+      if (!isPlaying) return;
+      const vids = getActiveVideos();
+      vids.forEach(v => { v.currentTime = 0; v.playbackRate = playbackRate; v.play().catch(() => {}); });
+    };
+  }
+
+  function getSourceInfo(c, src) {
+    if (src === "supervsr") return { file: c.files.supervsr, label: `SuperVSR (${c.out_wh[0]}×${c.out_wh[1]})`, color: "#4ade80", border: "rgba(74,222,128,0.45)" };
+    return { file: c.files.input, label: `${t().srcInput} (${c.in_wh[0]}×${c.in_wh[1]})`, color: "#e2e8f0", border: "rgba(255,255,255,0.22)" };
+  }
+
+  function updateCurtainButtons() {
+    document.querySelectorAll("#curtainSidePick [data-side]").forEach(b => {
+      const side = b.dataset.side, src = b.dataset.src;
+      const active = (side === "left" ? leftSource : rightSource) === src;
+      b.classList.toggle("active", active);
+    });
+  }
+
+  function updateStageLabels(c) {
+    const L = t();
+    if (viewMode === "sbs") {
+      $("sbsLblIn").textContent = `${L.srcInput} (${c.in_wh[0]}×${c.in_wh[1]})`;
+      $("sbsLblSr").textContent = `SuperVSR (${c.out_wh[0]}×${c.out_wh[1]})`;
+    } else if (viewMode === "single") {
+      const info = getSourceInfo(c, singleWhich);
+      $("tagRight").textContent = (singleWhich === "input" ? "1: " : "2: ") + info.label;
+      $("tagRight").style.color = info.color;
+      $("tagRight").style.borderColor = info.border;
+    } else {
+      const li = getSourceInfo(c, leftSource);
+      const ri = getSourceInfo(c, rightSource);
+      $("tagLeft").textContent = li.label;
+      $("tagLeft").style.color = li.color;
+      $("tagLeft").style.borderColor = li.border;
+      $("tagRight").textContent = ri.label;
+      $("tagRight").style.color = ri.color;
+      $("tagRight").style.borderColor = ri.border;
+    }
+  }
+
+  function loadVideosForCurrent(preserveTime = false) {
+    const c = clips.find(x => x.id === currentId);
+    if (!c) return;
+    const prevT = preserveTime ? (getMasterVideo()?.currentTime || 0) : 0;
+    pauseAll();
+    updateCurtainButtons();
+    for (const v of allVideos) v.poster = c.files.thumb;
+
+    if (viewMode === "sbs") {
+      $("curtainStage").classList.add("hidden"); $("sbsStage").classList.remove("hidden");
+      $("curtainSidePick").classList.add("hidden"); $("singlePick").classList.add("hidden");
+      sbsIn.src = c.files.input; sbsSr.src = c.files.supervsr;
+      vidLeft.removeAttribute("src"); vidRight.removeAttribute("src");
+    } else if (viewMode === "single") {
+      $("curtainStage").classList.remove("hidden"); $("sbsStage").classList.add("hidden");
+      $("curtainSidePick").classList.add("hidden"); $("singlePick").classList.remove("hidden");
+      $("sing1").classList.toggle("active", singleWhich === "input");
+      $("sing2").classList.toggle("active", singleWhich === "supervsr");
+      vidRight.src = getSourceInfo(c, singleWhich).file; vidLeft.removeAttribute("src");
+      sbsIn.removeAttribute("src"); sbsSr.removeAttribute("src");
+    } else {
+      $("curtainStage").classList.remove("hidden"); $("sbsStage").classList.add("hidden");
+      $("curtainSidePick").classList.remove("hidden"); $("singlePick").classList.add("hidden");
+      vidLeft.src = getSourceInfo(c, leftSource).file;
+      vidRight.src = getSourceInfo(c, rightSource).file;
+      sbsIn.removeAttribute("src"); sbsSr.removeAttribute("src");
+    }
+    updateStageLabels(c);
+
+    for (const v of getActiveVideos()) {
+      v.playbackRate = playbackRate;
+      v.onloadedmetadata = () => { v.currentTime = Math.min(prevT, Math.max(0, (v.duration || 0) - 0.01)); };
+      v.load();
+    }
+    attachEndedHandler();
+    updateCurtainClip();
+    applyTransform();
+    updateLoadingState();
+  }
+
+  function refreshCurrentMetadataOnly() {
+    const c = clips.find(x => x.id === currentId);
+    if (!c) return;
+    const L = t();
+    $("curTitle").textContent = clipTitle(c);
+    $("curSub").innerHTML = `
+      <span class="pill-badge blue">${c.scale.toUpperCase()}</span>
+      <span class="pill-badge">${clipCat(c)}</span>
+      <span class="pill-badge">${c.duration_s.toFixed(2)}s · ${c.frames}${L.framesUnit} @ ${c.fps_src}fps</span>
+      ${FEATURED_IDS.has(c.id) ? `<span class="pill-badge amber">${L.featuredTag}</span>` : ''}
+    `;
+    $("mScaleBadge").textContent = c.scale.toUpperCase();
+    $("mRes").textContent = `${c.in_wh[0]}×${c.in_wh[1]} → ${c.out_wh[0]}×${c.out_wh[1]}`;
+    $("mResDetail").textContent = L.resDetail(c);
+    $("mDurBadge").textContent = c.duration_bucket === "short" ? L.short : L.long;
+    $("mTier").textContent = outputTier(c);
+    $("mSceneDetail").textContent = L.sceneDetail(c);
+
+    $("m5090Main").textContent = `${c.rtx5090.fps} FPS · ${c.rtx5090.vram_gb} GiB`;
+    $("m5090Sub").textContent = L.sub5090(c);
+
+    $("m4080Main").textContent = `${c.rtx4080_est.fps} FPS · ≤${c.rtx4080_est.vram_gb} GiB`;
+    $("m4080Sub").textContent = L.sub4080(c);
+    updateStageLabels(c);
+  }
+
+  function selectClip(cid) {
+    const c = clips.find(x => x.id === cid);
+    if (!c) return;
+    currentId = cid;
+    zoom = 1; panX = 0; panY = 0;
+    refreshCurrentMetadataOnly();
+    renderList();
+    loadVideosForCurrent(false);
+  }
+
+  function seekAll(tSec) {
+    const m = getMasterVideo();
+    if (!m || !m.duration) return;
+    const clamped = Math.max(0, Math.min(m.duration - 0.005, tSec));
+    for (const v of getActiveVideos()) v.currentTime = clamped;
+  }
+
+  function tick() {
+    const m = getMasterVideo();
+    const c = clips.find(x => x.id === currentId);
+    if (m && m.duration && !userScrubbing) {
+      $("scrubber").value = Math.round((m.currentTime / m.duration) * 1000);
+      const nf = c ? c.frames : Math.round(m.duration * 30);
+      const curF = Math.min(nf, Math.max(1, Math.round((m.currentTime / m.duration) * nf)));
+      $("timecode").textContent = `${m.currentTime.toFixed(2)}s / ${m.duration.toFixed(2)}s · F${curF}/${nf}`;
+      if (isPlaying) {
+        for (const v of getActiveVideos()) {
+          if (v !== m && v.readyState >= 2 && Math.abs(v.currentTime - m.currentTime) > 0.08) {
+            v.currentTime = m.currentTime;
+          }
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const stage = $("curtainStage");
+  const divider = $("curtainDivider");
+  let dragMode = null, panStartX = 0, panStartY = 0, basePanX = 0, basePanY = 0;
+
+  function setSplitFromClientX(clientX) {
+    const rect = stage.getBoundingClientRect();
+    splitPct = Math.max(2, Math.min(98, ((clientX - rect.left) / rect.width) * 100));
+    updateCurtainClip();
+  }
+  divider.addEventListener("pointerdown", e => {
+    e.stopPropagation(); dragMode = "split"; divider.setPointerCapture(e.pointerId);
+    setSplitFromClientX(e.clientX);
+  });
+  stage.addEventListener("pointerdown", e => {
+    if (viewMode === "curtain" && zoom <= 1.01) {
+      dragMode = "split"; stage.setPointerCapture(e.pointerId); setSplitFromClientX(e.clientX);
+    } else if (zoom > 1.01) {
+      dragMode = "pan"; stage.classList.add("panning"); stage.setPointerCapture(e.pointerId);
+      panStartX = e.clientX; panStartY = e.clientY; basePanX = panX; basePanY = panY;
+    }
+  });
+  window.addEventListener("pointermove", e => {
+    if (dragMode === "split") setSplitFromClientX(e.clientX);
+    else if (dragMode === "pan") { panX = basePanX + (e.clientX - panStartX); panY = basePanY + (e.clientY - panStartY); applyTransform(); }
+  });
+  window.addEventListener("pointerup", () => {
+    dragMode = null; stage.classList.remove("panning");
+    document.querySelectorAll(".sbs-pane").forEach(p => p.classList.remove("panning"));
+  });
+
+  document.querySelectorAll(".sbs-pane").forEach(p => {
+    p.addEventListener("pointerdown", e => {
+      if (zoom <= 1.01) return;
+      dragMode = "pan"; p.classList.add("panning"); p.setPointerCapture(e.pointerId);
+      panStartX = e.clientX; panStartY = e.clientY; basePanX = panX; basePanY = panY;
+    });
+  });
+
+  $("viewportShell").addEventListener("wheel", e => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.25 : 0.8;
+    zoom = Math.max(1, Math.min(8, zoom * factor));
+    applyTransform();
+  }, { passive: false });
+
+  document.querySelectorAll("[data-zoom]").forEach(b => b.addEventListener("click", () => { zoom = parseFloat(b.dataset.zoom); applyTransform(); }));
+  $("btnResetZoom").addEventListener("click", () => { zoom = 1; panX = 0; panY = 0; applyTransform(); });
+
+  $("btnLang").addEventListener("click", () => {
+    lang = (lang === "zh" ? "en" : "zh");
+    try { localStorage.setItem("supervsr_lang", lang); } catch (_) {}
+    applyLanguage();
+  });
+  $("btnToggleHero").addEventListener("click", () => {
+    heroHidden = !heroHidden;
+    $("heroStrip").classList.toggle("hidden", heroHidden);
+    $("btnToggleHero").textContent = heroHidden ? t().heroShow : t().heroHide;
+  });
+
+  $("btnFullscreen").addEventListener("click", () => {
+    if (!document.fullscreenElement) $("stageCard").requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+  document.addEventListener("fullscreenchange", () => {
+    $("btnFullscreen").textContent = document.fullscreenElement ? t().fsExit : t().fsEnter;
+    setTimeout(applyTransform, 80);
+  });
+
+  $("btnToggleSidebar").addEventListener("click", () => {
+    const w = $("stageWorkspace").classList.toggle("wide");
+    $("btnToggleSidebar").textContent = w ? t().sideShow : t().sideHide;
+  });
+
+  function showStageView() {
+    $("stageWorkspace").classList.remove("hidden"); $("tableView").classList.add("hidden");
+    $("btnViewStage").classList.add("active"); $("btnViewTable").classList.remove("active");
+  }
+  function showTableView() {
+    pauseAll(); $("stageWorkspace").classList.add("hidden"); $("tableView").classList.remove("hidden");
+    $("btnViewTable").classList.add("active"); $("btnViewStage").classList.remove("active");
+  }
+  $("btnViewStage").addEventListener("click", showStageView);
+  $("btnViewTable").addEventListener("click", showTableView);
+
+  $("btnPlay").addEventListener("click", () => { if (isPlaying) pauseAll(); else playAllSynchronized(); });
+  $("btnStepBack").addEventListener("click", () => {
+    pauseAll(); const c = clips.find(x => x.id === currentId);
+    seekAll((getMasterVideo()?.currentTime || 0) - 1.0 / (c ? c.fps_src : 30));
+  });
+  $("btnStepFwd").addEventListener("click", () => {
+    pauseAll(); const c = clips.find(x => x.id === currentId);
+    seekAll((getMasterVideo()?.currentTime || 0) + 1.0 / (c ? c.fps_src : 30));
+  });
+  $("scrubber").addEventListener("input", e => {
+    userScrubbing = true; const m = getMasterVideo();
+    if (m && m.duration) seekAll((e.target.value / 1000) * m.duration);
+  });
+  $("scrubber").addEventListener("change", () => { userScrubbing = false; });
+
+  function setMode(m) {
+    viewMode = m;
+    $("modeCurtain").classList.toggle("active", m === "curtain");
+    $("modeSBS").classList.toggle("active", m === "sbs");
+    $("modeSingle").classList.toggle("active", m === "single");
+    loadVideosForCurrent(true);
+  }
+  $("modeCurtain").addEventListener("click", () => setMode("curtain"));
+  $("modeSBS").addEventListener("click", () => setMode("sbs"));
+  $("modeSingle").addEventListener("click", () => setMode("single"));
+
+  document.querySelectorAll("#curtainSidePick [data-side]").forEach(b => b.addEventListener("click", () => {
+    const side = b.dataset.side, src = b.dataset.src;
+    if (side === "left") leftSource = src;
+    else rightSource = src;
+    loadVideosForCurrent(true);
+  }));
+  $("btnSwapSides").addEventListener("click", () => {
+    const tmp = leftSource; leftSource = rightSource; rightSource = tmp;
+    loadVideosForCurrent(true);
+  });
+
+  $("sing1").addEventListener("click", () => { singleWhich = "input"; loadVideosForCurrent(true); });
+  $("sing2").addEventListener("click", () => { singleWhich = "supervsr"; loadVideosForCurrent(true); });
+
+  document.querySelectorAll("[data-rate]").forEach(b => b.addEventListener("click", () => {
+    playbackRate = parseFloat(b.dataset.rate);
+    document.querySelectorAll("[data-rate]").forEach(x => x.classList.toggle("active", x === b));
+    allVideos.forEach(v => v.playbackRate = playbackRate);
+  }));
+
+  function stepClip(delta) {
+    if (!filteredClips.length) return;
+    const idx = filteredClips.findIndex(c => c.id === currentId);
+    const next = (idx + delta + filteredClips.length) % filteredClips.length;
+    selectClip(filteredClips[next].id);
+  }
+  $("btnPrevClip").addEventListener("click", () => stepClip(-1));
+  $("btnNextClip").addEventListener("click", () => stepClip(1));
+
+  document.querySelectorAll("#scaleFilters [data-scale]").forEach(b => b.addEventListener("click", () => {
+    filterScale = b.dataset.scale;
+    document.querySelectorAll("#scaleFilters [data-scale]").forEach(x => x.classList.toggle("active", x === b));
+    applyFilters();
+  }));
+  $("fltFeatured").addEventListener("click", e => { onlyFeatured = !onlyFeatured; e.target.classList.toggle("active", onlyFeatured); applyFilters(); });
+  $("fltUdm").addEventListener("click", e => { onlyUdm = !onlyUdm; e.target.classList.toggle("active", onlyUdm); applyFilters(); });
+  $("fltShort").addEventListener("click", () => {
+    onlyDur = (onlyDur === "short" ? null : "short");
+    $("fltShort").classList.toggle("active", onlyDur === "short");
+    $("fltLong").classList.toggle("active", onlyDur === "long");
+    applyFilters();
+  });
+  $("fltLong").addEventListener("click", () => {
+    onlyDur = (onlyDur === "long" ? null : "long");
+    $("fltShort").classList.toggle("active", onlyDur === "short");
+    $("fltLong").classList.toggle("active", onlyDur === "long");
+    applyFilters();
+  });
+  $("searchBox").addEventListener("input", e => { searchQ = e.target.value; applyFilters(); });
+
+  window.addEventListener("keydown", e => {
+    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+    if (e.code === "Space") { e.preventDefault(); if (isPlaying) pauseAll(); else playAllSynchronized(); }
+    else if (e.key === "f" || e.key === "F") { e.preventDefault(); $("btnFullscreen").click(); }
+    else if (e.key === "1") { setMode("single"); singleWhich = "input"; loadVideosForCurrent(true); }
+    else if (e.key === "2") { setMode("single"); singleWhich = "supervsr"; loadVideosForCurrent(true); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); $("btnStepBack").click(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); $("btnStepFwd").click(); }
+  });
+
+  applyLanguage();
+  applyFilters();
+  if (filteredClips.length) selectClip(filteredClips[0].id);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
