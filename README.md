@@ -10,6 +10,12 @@
 
 [**Interactive 4K Demo / 在线交互对比**](https://chxy95.github.io/SuperVSR/) · [**Performance Benchmarks / 性能表现**](#-performance-benchmarks) · [**Key Capabilities / 核心亮点**](#-key-capabilities)
 
+<br/>
+
+[![SuperVSR Interactive 4K Showcase](assets/showcase_preview.jpg)](https://chxy95.github.io/SuperVSR/)
+
+<sub>Click the preview above to launch the live interactive 4K comparison page (curtain wipe, 1×–8× zoom, frame stepping & fullscreen).</sub>
+
 </div>
 
 ---
