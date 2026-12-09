@@ -2,7 +2,7 @@
 
 # SuperVSR
 
-### Real-Time 4K Video Super-Resolution & Restoration
+### Real-Time 4K Video Restoration on Consumer GPUs
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Interactive%204K%20Showcase-0284c7?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chxy95.github.io/SuperVSR/)
 [![RTX 5090](https://img.shields.io/badge/RTX%205090-~25%20FPS%204K%20%7C%2032%20FPS%201080p-22c55e?style=for-the-badge&logo=nvidia&logoColor=white)](https://chxy95.github.io/SuperVSR/)
@@ -66,7 +66,7 @@ If you find **SuperVSR** helpful in your research or projects, please consider c
 ```bibtex
 @misc{supervsr2026,
   author       = {Xiangyu Chen},
-  title        = {SuperVSR: Real-Time 4K Video Super-Resolution and Restoration},
+  title        = {SuperVSR: Real-Time 4K Video Restoration on Consumer GPUs},
   year         = {2026},
   howpublished = {\url{https://github.com/chxy95/SuperVSR}}
 }

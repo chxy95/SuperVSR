@@ -1,5 +1,5 @@
 name: Deploy SuperVSR Showcase to GitHub Pages
-# Deploy trigger v2 (cache-busted manifest.js)
+# Deploy trigger v3 (updated title)
 
 on:
   push:
