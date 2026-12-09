@@ -8,7 +8,7 @@
 [![RTX 5090](https://img.shields.io/badge/RTX%205090-~25%20FPS%204K%20%7C%2032%20FPS%201080p-22c55e?style=for-the-badge&logo=nvidia&logoColor=white)](https://chxy95.github.io/SuperVSR/)
 [![RTX 4080](https://img.shields.io/badge/RTX%204080%2016GB-VRAM%20Friendly%20(%E2%89%A413GB)-38bdf8?style=for-the-badge&logo=nvidia&logoColor=white)](https://chxy95.github.io/SuperVSR/)
 
-[**Interactive 4K Demo / 在线交互对比**](https://chxy95.github.io/SuperVSR/) · [**Performance Benchmarks / 性能表现**](#-performance-benchmarks) · [**Key Capabilities / 核心亮点**](#-key-capabilities)
+[**Interactive 4K Demo / 在线交互对比**](https://chxy95.github.io/SuperVSR/) · [**Performance Benchmarks / 性能表现**](#-performance-benchmarks) · [**Key Capabilities / 核心亮点**](#-key-capabilities) · [**Citation**](#-citation) · [**Contact**](#-contact)
 
 <br/>
 
@@ -56,3 +56,29 @@ Measured on a **single RTX 5090** (exclusive single-GPU runtime). RTX 4080 16GB 
 | **`720p → 720p`** (`×1` Heavy Denoise) | **`66.7 – 70.4 FPS`** | `7.9 GiB` | `~30.1 – 31.7 FPS` | `≤ 7.9 GiB` |
 | **`176p → 704p`** (`×4`, UDM10 Heavy) | **`76.0 – 76.1 FPS`** | `7.0 GiB` | `~34.2 – 34.3 FPS` | `≤ 7.0 GiB` |
 | **`240p → 960p`** (`×4`, VideoLQ Real) | **`53.1 FPS`** | `7.7 GiB` | `~23.9 FPS` | `≤ 7.7 GiB` |
+
+---
+
+## Citation / 引用
+
+If you find **SuperVSR** helpful in your research or projects, please consider citing:
+
+```bibtex
+@misc{supervsr2026,
+  author       = {chxy95},
+  title        = {SuperVSR: Real-Time 4K Video Super-Resolution and Restoration},
+  year         = {2026},
+  howpublished = {\url{https://github.com/chxy95/SuperVSR}}
+}
+```
+
+---
+
+## Contact / 联系我们
+
+For collaborations, inquiries, or feedback, please reach out via email or GitHub Issues:
+
+- **Email**: [chxy95@gmail.com](mailto:chxy95@gmail.com)
+- **GitHub**: [https://github.com/chxy95/SuperVSR](https://github.com/chxy95/SuperVSR)
+- **Live Demo**: [https://chxy95.github.io/SuperVSR/](https://chxy95.github.io/SuperVSR/)
+
