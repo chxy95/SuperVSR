@@ -65,7 +65,7 @@ If you find **SuperVSR** helpful in your research or projects, please consider c
 
 ```bibtex
 @misc{supervsr2026,
-  author       = {chxy95},
+  author       = {Xiangyu Chen},
   title        = {SuperVSR: Real-Time 4K Video Super-Resolution and Restoration},
   year         = {2026},
   howpublished = {\url{https://github.com/chxy95/SuperVSR}}
@@ -74,11 +74,9 @@ If you find **SuperVSR** helpful in your research or projects, please consider c
 
 ---
 
-## Contact / 联系我们
+## Contact / 联系
 
 For collaborations, inquiries, or feedback, please reach out via email or GitHub Issues:
 
 - **Email**: [chxy95@gmail.com](mailto:chxy95@gmail.com)
-- **GitHub**: [https://github.com/chxy95/SuperVSR](https://github.com/chxy95/SuperVSR)
-- **Live Demo**: [https://chxy95.github.io/SuperVSR/](https://chxy95.github.io/SuperVSR/)
 
