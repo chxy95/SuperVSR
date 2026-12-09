@@ -76,7 +76,5 @@ If you find **SuperVSR** helpful in your research or projects, please consider c
 
 ## Contact / 联系
 
-For collaborations, inquiries, or feedback, please reach out via email or GitHub Issues:
-
 - **Email**: [chxy95@gmail.com](mailto:chxy95@gmail.com)
 
