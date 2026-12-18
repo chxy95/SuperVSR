@@ -1,5 +1,5 @@
 name: Deploy SuperVSR Showcase to GitHub Pages
-# Deploy trigger v4 (2026-12-18: GitHub Star CTA, Contact, View Counter, GenAI v4 & RouteB)
+# Deploy trigger v5 (2026-12-18: remove redundant banner, topbar views pill, match sidebar height)
 
 on:
   push:
