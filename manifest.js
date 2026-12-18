@@ -1,5 +1,5 @@
 window.SHOWCASE_MANIFEST = {
-  "generated_at": "2026-12-09 13:46:36",
+  "generated_at": "2026-12-18 17:56:58",
   "model": "SuperVSR: Real-Time 4K Video Restoration on Consumer GPUs",
   "total_clips": 25,
   "clips": [

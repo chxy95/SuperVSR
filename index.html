@@ -62,6 +62,153 @@
     background: rgba(56,189,248,0.1); border-color: rgba(56,189,248,0.45); color: #7dd3fc;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
   }
+  .btn.gh-star-btn {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    border-color: rgba(253, 224, 71, 0.72);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.28);
+  }
+  .btn.gh-star-btn:hover {
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    border-color: #fef08a;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 22px rgba(245, 158, 11, 0.42);
+  }
+  .btn.gh-star-btn .star-badge {
+    background: rgba(11, 14, 20, 0.36);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #fef08a;
+  }
+  .btn.contact-btn {
+    background: rgba(34, 197, 94, 0.14);
+    border-color: rgba(34, 197, 94, 0.48);
+    color: #86efac;
+  }
+  .btn.contact-btn:hover {
+    background: rgba(34, 197, 94, 0.24);
+    border-color: #4ade80;
+    color: #fff;
+  }
+  .brand-link {
+    display: inline-flex; align-items: center; gap: 8px; transition: color 0.15s;
+  }
+  .brand-link:hover { color: #7dd3fc; }
+  .gh-icon { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
+
+  .project-banner {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(25, 33, 49, 0.96) 45%, rgba(245, 158, 11, 0.11));
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    border-radius: 12px;
+    padding: 11px 15px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+  .project-banner-left {
+    display: flex; align-items: center; gap: 11px; flex-wrap: wrap; min-width: 0;
+  }
+  .project-banner-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
+    white-space: nowrap;
+  }
+  .project-banner-text {
+    font-size: 13px; color: #dbe7f5; font-weight: 500;
+  }
+  .project-banner-text strong { color: #fef08a; }
+  .project-banner-actions {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .views-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    background: rgba(11, 14, 20, 0.72); border: 1px solid rgba(148, 163, 184, 0.35); color: #cbd5e1;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .views-pill .v-num { color: #38bdf8; font-weight: 800; }
+  .views-pill .v-uv { color: #4ade80; font-weight: 800; }
+  .views-fallback-img { height: 22px; border-radius: 5px; display: block; }
+
+  .site-footer {
+    margin-top: 22px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 1.25fr 1.1fr 1.1fr;
+    gap: 18px;
+  }
+  @media (max-width: 960px) { .site-footer { grid-template-columns: 1fr; } }
+  .footer-col h3 {
+    font-size: 13.5px; font-weight: 800; color: #f8fafc; margin-bottom: 7px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .footer-col p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .footer-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+  .footer-stat-row {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-top: 9px; align-items: center;
+  }
+  .footer-stat-box {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 9px;
+    padding: 7px 11px; min-width: 112px;
+  }
+  .footer-stat-lbl { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+  .footer-stat-val { font-size: 16px; font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #7dd3fc; margin-top: 2px; }
+  .footer-stat-val.green { color: #4ade80; }
+  .footer-bottom {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+    padding-top: 11px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-size: 11.5px; color: var(--muted);
+  }
+  .footer-link { color: #7dd3fc; text-decoration: underline; text-underline-offset: 2px; }
+  .footer-link:hover { color: #bae6fd; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(5, 8, 14, 0.78); backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.hidden { display: none !important; }
+  .modal-card {
+    background: var(--panel); border: 1px solid rgba(56, 189, 248, 0.42);
+    border-radius: 14px; max-width: 560px; width: 100%; padding: 20px 22px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  }
+  .modal-head {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+  }
+  .modal-head h2 { font-size: 17px; font-weight: 800; color: #f8fafc; }
+  .modal-close {
+    background: var(--panel2); border: 1px solid var(--border); color: var(--muted);
+    width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 16px;
+  }
+  .modal-close:hover { border-color: var(--accent); color: #fff; }
+  .modal-section {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 11px;
+  }
+  .modal-section-title { font-size: 12px; font-weight: 700; color: #7dd3fc; margin-bottom: 6px; }
+  .modal-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .bibtex-pre {
+    background: #070a0f; border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px; font-size: 11px; color: #cbd5e1; overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; line-height: 1.5; margin-top: 6px;
+  }
 
   .container { max-width: 1720px; margin: 0 auto; padding: 12px 18px 40px; }
 
@@ -252,7 +399,11 @@
 
 <div class="topbar">
   <div class="brand">
-    <h1 id="brandTitle">SuperVSR · 消费级显卡实时 4K 视频复原</h1>
+    <h1>
+      <a class="brand-link" href="https://github.com/chxy95/SuperVSR" target="_blank" rel="noopener" title="Open SuperVSR on GitHub">
+        <span id="brandTitle">SuperVSR · 消费级显卡实时 4K 视频复原</span>
+      </a>
+    </h1>
     <div class="sub" id="modelSubtitle">加载中...</div>
   </div>
   <div class="top-actions">
@@ -263,11 +414,35 @@
     <button class="btn" id="btnToggleSidebar">◀ 隐藏列表</button>
     <button class="btn active" id="btnViewStage">对比播放器</button>
     <button class="btn" id="btnViewTable">全量性能总表</button>
-    <a class="btn primary" href="https://github.com/chxy95/SuperVSR" target="_blank" rel="noopener">GitHub ↗</a>
+    <button class="btn contact-btn" id="btnOpenContact">✉ 联系作者</button>
+    <a class="btn gh-star-btn" id="btnTopGhStar" href="https://github.com/chxy95/SuperVSR" target="_blank" rel="noopener">
+      <svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span id="lblTopStar">⭐ Star on GitHub</span>
+      <span class="star-badge hidden" id="ghStarTop">0</span>
+    </a>
   </div>
 </div>
 
 <div class="container">
+  <div class="project-banner" id="projectBanner">
+    <div class="project-banner-left">
+      <span class="project-banner-tag" id="bannerTag">🚀 GitHub 开源主页</span>
+      <span class="project-banner-text" id="bannerText">觉得效果不错？欢迎前往 <strong>GitHub 点个 Star ⭐</strong> 支持项目，也欢迎交流合作或提 Issue 反馈！</span>
+    </div>
+    <div class="project-banner-actions">
+      <div class="views-pill" id="bannerViewsPill" title="Live Demo Views & Unique Visitors">
+        <span id="bannerViewsWrap">👁 <span id="lblViews">访问量</span> <span class="v-num" id="bannerViewsVal">--</span> · <span id="lblVisitors">访客</span> <span class="v-uv" id="bannerUvVal">--</span></span>
+        <img class="views-fallback-img hidden" id="bannerViewsFallback" alt="Demo Views" />
+      </div>
+      <a class="btn gh-star-btn" href="https://github.com/chxy95/SuperVSR" target="_blank" rel="noopener">
+        <svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span id="lblBannerStar">前往 GitHub 给个 Star</span>
+        <span class="star-badge hidden" id="ghStarBanner">0</span>
+      </a>
+      <a class="btn" id="btnBannerIssues" href="https://github.com/chxy95/SuperVSR/issues" target="_blank" rel="noopener">💬 Issues / 反馈</a>
+      <button class="btn contact-btn" id="btnBannerContact">✉ 联系与合作</button>
+    </div>
+  </div>
   <div class="hero-strip" id="heroStrip">
     <div class="hero-card hi-green">
       <div class="hero-label" id="hLbl1">4K UHD (×2 / ×3 / ×4)</div>
@@ -449,9 +624,105 @@
       <tbody id="tableBody"></tbody>
     </table>
   </div>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-col">
+      <h3 id="fHeadGh">⭐ 支持 SuperVSR 项目</h3>
+      <p id="fDescGh">如果这个消费级显卡实时 4K 视频复原展示页对你有启发或帮助，欢迎前往 GitHub 主页点亮 Star，关注后续更新与技术进展！</p>
+      <div class="footer-actions">
+        <a class="btn gh-star-btn" href="https://github.com/chxy95/SuperVSR" target="_blank" rel="noopener">
+          <svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span id="lblFooterStar">Star on GitHub</span>
+          <span class="star-badge hidden" id="ghStarFooter">0</span>
+        </a>
+        <a class="btn" id="btnFooterIssues" href="https://github.com/chxy95/SuperVSR/issues" target="_blank" rel="noopener">💬 GitHub Issues</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3 id="fHeadContact">✉ 联系作者与合作</h3>
+      <p id="fDescContact">学术交流、产业合作、技术咨询或任何建议，欢迎直接发邮件或提交 GitHub Issue：</p>
+      <div class="footer-actions">
+        <a class="btn contact-btn" href="mailto:chxy95@gmail.com">✉ chxy95@gmail.com</a>
+        <button class="btn" id="btnFooterCopyEmail">📋 复制邮箱</button>
+        <button class="btn" id="btnFooterCopyBib">📖 复制 BibTeX</button>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3 id="fHeadStats">📊 Demo 访问统计</h3>
+      <p id="fDescStats">实时统计本交互对比展示页的累计观看次数与独立访客数：</p>
+      <div class="footer-stat-row">
+        <div class="footer-stat-box">
+          <div class="footer-stat-lbl" id="fLblPv">累计浏览 (PV)</div>
+          <div class="footer-stat-val" id="footerViewsVal">--</div>
+        </div>
+        <div class="footer-stat-box">
+          <div class="footer-stat-lbl" id="fLblUv">独立访客 (UV)</div>
+          <div class="footer-stat-val green" id="footerUvVal">--</div>
+        </div>
+        <div class="footer-stat-box">
+          <div class="footer-stat-lbl" id="fLblStars">GitHub Stars</div>
+          <div class="footer-stat-val" style="color:#fcd34d;" id="footerStarsVal">--</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 SuperVSR · Xiangyu Chen · <a class="footer-link" href="https://github.com/chxy95/SuperVSR" target="_blank" rel="noopener">github.com/chxy95/SuperVSR</a></span>
+      <span id="fBottomNote">交互提示：滚轮 1×–8× 放大 · 拖拽平移 · 快捷键 Space / ← / → / F / 1 / 2</span>
+    </div>
+  </footer>
 </div>
 
-<script src="manifest.js?v=20261209c"></script>
+<div class="modal-backdrop hidden" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="modalTitle">🚀 GitHub 主页 · 联系作者 · 引用</h2>
+      <button class="modal-close" id="btnCloseModal" aria-label="Close">×</button>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-title" id="mSecGh">GitHub 项目仓库（欢迎点 Star ⭐）</div>
+      <div class="modal-row">
+        <span class="mono" style="font-size:12.5px;color:#e2e8f0;">https://github.com/chxy95/SuperVSR</span>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <a class="btn gh-star-btn" href="https://github.com/chxy95/SuperVSR" target="_blank" rel="noopener">
+            <span id="lblModalStar">⭐ 前往 GitHub 点 Star</span>
+            <span class="star-badge hidden" id="ghStarModal">0</span>
+          </a>
+          <a class="btn" href="https://github.com/chxy95/SuperVSR/issues" target="_blank" rel="noopener" id="lblModalIssues">💬 Issues</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-title" id="mSecMail">直接联系作者（Xiangyu Chen）</div>
+      <div class="modal-row">
+        <span class="mono" style="font-size:13px;color:#86efac;">chxy95@gmail.com</span>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <a class="btn contact-btn" href="mailto:chxy95@gmail.com" id="lblModalSend">✉ 发送邮件</a>
+          <button class="btn" id="btnModalCopyEmail">📋 复制邮箱</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-section" style="margin-bottom:0;">
+      <div class="modal-row">
+        <div class="modal-section-title" style="margin-bottom:0;" id="mSecBib">BibTeX 引用</div>
+        <button class="btn" id="btnModalCopyBib">📋 复制 BibTeX</button>
+      </div>
+      <pre class="bibtex-pre" id="bibtexCode">@misc{supervsr2026,
+  author       = {Xiangyu Chen},
+  title        = {SuperVSR: Real-Time 4K Video Restoration on Consumer GPUs},
+  year         = {2026},
+  howpublished = {\url{https://github.com/chxy95/SuperVSR}}
+}</pre>
+    </div>
+  </div>
+</div>
+
+<script src="manifest.js?v=20261218a"></script>
 <script>
 (async function() {
   let manifest = window.SHOWCASE_MANIFEST;
@@ -546,6 +817,26 @@
       sub5090: c => `整片实测 ${c.rtx5090.clip_fps} FPS (${c.rtx5090.wall_s}s) · 峰值显存 ${c.rtx5090.peak_vram_gb}G · ${c.rtx5090.watts}W`,
       sub4080: c => `整片约 ${c.rtx4080_est.clip_fps} FPS · 消费级 16GB 显存充裕`,
       th: ["倍率", "样片标题", "输入分辨率", "输出分辨率", "时长 / 帧数", "RTX 5090 稳态 FPS", "RTX 5090 整片 FPS", "RTX 5090 显存", "RTX 4080 预估 FPS", "RTX 4080 预估显存", "操作"],
+      btnContact: "✉ 联系作者", topStar: "⭐ Star on GitHub",
+      bannerTag: "🚀 GitHub 项目主页",
+      bannerText: "觉得效果不错？欢迎前往 <strong>GitHub 点个 Star ⭐</strong> 支持项目，也欢迎邮件或 Issue 交流合作！",
+      lblViews: "访问量", lblVisitors: "访客",
+      bannerStar: "前往 GitHub 点 Star", bannerIssues: "💬 Issues / 反馈", bannerContact: "✉ 联系与合作",
+      fHeadGh: "⭐ 支持 SuperVSR 项目",
+      fDescGh: "如果这个消费级显卡实时 4K 视频复原展示页对你有启发或帮助，欢迎前往 GitHub 主页点亮 Star，关注后续更新与技术进展！",
+      fHeadContact: "✉ 联系作者与合作",
+      fDescContact: "学术交流、产业合作、技术咨询或任何建议，欢迎直接发邮件或提交 GitHub Issue：",
+      fHeadStats: "📊 Demo 访问统计",
+      fDescStats: "实时统计本交互对比展示页的累计观看次数、独立访客数与 GitHub Star：",
+      fLblPv: "累计浏览 (PV)", fLblUv: "独立访客 (UV)", fLblStars: "GitHub Stars",
+      fBottomNote: "交互提示：滚轮 1×–8× 放大 · 拖拽平移 · 快捷键 Space / ← / → / F / 1 / 2",
+      copyEmail: "📋 复制邮箱", copyBib: "📖 复制 BibTeX", copied: "✓ 已复制",
+      modalTitle: "🚀 GitHub 主页 · 联系作者 · 引用",
+      mSecGh: "GitHub 项目仓库（欢迎点 Star ⭐）",
+      lblModalStar: "⭐ 前往 GitHub 点 Star",
+      mSecMail: "直接联系作者（Xiangyu Chen）",
+      lblModalSend: "✉ 发送邮件",
+      mSecBib: "BibTeX 引用",
     },
     en: {
       title: "SuperVSR · Real-Time 4K Video Restoration on Consumer GPUs",
@@ -581,6 +872,26 @@
       sub5090: c => `Whole-clip ${c.rtx5090.clip_fps} FPS (${c.rtx5090.wall_s}s) · Peak VRAM ${c.rtx5090.peak_vram_gb}G · ${c.rtx5090.watts}W`,
       sub4080: c => `Clip est. ~${c.rtx4080_est.clip_fps} FPS · Consumer 16GB VRAM ready`,
       th: ["Scale", "Clip Title", "Input Res", "Output Res", "Duration / Frames", "RTX 5090 FPS", "RTX 5090 Clip FPS", "RTX 5090 VRAM", "RTX 4080 Est. FPS", "RTX 4080 Est. VRAM", "Action"],
+      btnContact: "✉ Contact", topStar: "⭐ Star on GitHub",
+      bannerTag: "🚀 GitHub Project",
+      bannerText: "Enjoying this real-time 4K showcase? <strong>Star us on GitHub ⭐</strong> to support SuperVSR, or reach out for collaborations!",
+      lblViews: "Views", lblVisitors: "Visitors",
+      bannerStar: "Star on GitHub", bannerIssues: "💬 Issues / Feedback", bannerContact: "✉ Contact Author",
+      fHeadGh: "⭐ Support SuperVSR",
+      fDescGh: "If you find this real-time 4K video restoration showcase useful, please consider starring the repository on GitHub!",
+      fHeadContact: "✉ Contact & Collaboration",
+      fDescContact: "For collaborations, inquiries, or feedback, feel free to email directly or open a GitHub Issue:",
+      fHeadStats: "📊 Live Demo Stats",
+      fDescStats: "Real-time page views, unique visitors, and GitHub stars for this interactive showcase:",
+      fLblPv: "Page Views", fLblUv: "Unique Visitors", fLblStars: "GitHub Stars",
+      fBottomNote: "Shortcuts: Wheel 1×–8× Zoom · Drag Pan · Space / ← / → / F / 1 / 2",
+      copyEmail: "📋 Copy Email", copyBib: "📖 Copy BibTeX", copied: "✓ Copied!",
+      modalTitle: "🚀 GitHub · Contact · Citation",
+      mSecGh: "GitHub Repository (Star us ⭐)",
+      lblModalStar: "⭐ Star on GitHub",
+      mSecMail: "Direct Contact (Xiangyu Chen)",
+      lblModalSend: "✉ Send Email",
+      mSecBib: "BibTeX Citation",
     }
   };
 
@@ -704,6 +1015,35 @@
     $("mTag4080").textContent = L.mTag4080;
     const thIds = ["thScale","thTitle","thIn","thOut","thDur","th5090Fps","th5090Wall","th5090Mem","th4080Fps","th4080Mem","thAct"];
     thIds.forEach((id, i) => { $(id).textContent = L.th[i]; });
+    $("btnOpenContact").textContent = L.btnContact;
+    $("lblTopStar").textContent = L.topStar;
+    $("bannerTag").textContent = L.bannerTag;
+    $("bannerText").innerHTML = L.bannerText;
+    $("lblViews").textContent = L.lblViews;
+    $("lblVisitors").textContent = L.lblVisitors;
+    $("lblBannerStar").textContent = L.bannerStar;
+    $("btnBannerIssues").textContent = L.bannerIssues;
+    $("btnBannerContact").textContent = L.bannerContact;
+    $("fHeadGh").textContent = L.fHeadGh;
+    $("fDescGh").textContent = L.fDescGh;
+    $("fHeadContact").textContent = L.fHeadContact;
+    $("fDescContact").textContent = L.fDescContact;
+    $("fHeadStats").textContent = L.fHeadStats;
+    $("fDescStats").textContent = L.fDescStats;
+    $("fLblPv").textContent = L.fLblPv;
+    $("fLblUv").textContent = L.fLblUv;
+    $("fLblStars").textContent = L.fLblStars;
+    $("fBottomNote").textContent = L.fBottomNote;
+    $("btnFooterCopyEmail").textContent = L.copyEmail;
+    $("btnFooterCopyBib").textContent = L.copyBib;
+    $("modalTitle").textContent = L.modalTitle;
+    $("mSecGh").textContent = L.mSecGh;
+    $("lblModalStar").textContent = L.lblModalStar;
+    $("mSecMail").textContent = L.mSecMail;
+    $("lblModalSend").textContent = L.lblModalSend;
+    $("btnModalCopyEmail").textContent = L.copyEmail;
+    $("mSecBib").textContent = L.mSecBib;
+    $("btnModalCopyBib").textContent = L.copyBib;
     renderList(); renderTable();
     if (currentId) refreshCurrentMetadataOnly();
   }
@@ -1144,7 +1484,122 @@
   });
   $("searchBox").addEventListener("input", e => { searchQ = e.target.value; applyFilters(); });
 
+  // --- Contact Modal & Copy Helpers ---
+  function openContactModal() { $("contactModal").classList.remove("hidden"); }
+  function closeContactModal() { $("contactModal").classList.add("hidden"); }
+  $("btnOpenContact").addEventListener("click", openContactModal);
+  $("btnBannerContact").addEventListener("click", openContactModal);
+  $("btnCloseModal").addEventListener("click", closeContactModal);
+  $("contactModal").addEventListener("click", e => { if (e.target === $("contactModal")) closeContactModal(); });
+
+  function copyWithFeedback(btn, text, origKey) {
+    const done = () => {
+      btn.textContent = t().copied;
+      setTimeout(() => { btn.textContent = t()[origKey]; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => {
+        const ta = document.createElement("textarea"); ta.value = text;
+        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done();
+      });
+    } else {
+      const ta = document.createElement("textarea"); ta.value = text;
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done();
+    }
+  }
+  const BIBTEX_STR = $("bibtexCode").textContent;
+  $("btnFooterCopyEmail").addEventListener("click", e => copyWithFeedback(e.currentTarget, "chxy95@gmail.com", "copyEmail"));
+  $("btnModalCopyEmail").addEventListener("click", e => copyWithFeedback(e.currentTarget, "chxy95@gmail.com", "copyEmail"));
+  $("btnFooterCopyBib").addEventListener("click", e => copyWithFeedback(e.currentTarget, BIBTEX_STR, "copyBib"));
+  $("btnModalCopyBib").addEventListener("click", e => copyWithFeedback(e.currentTarget, BIBTEX_STR, "copyBib"));
+
+  // --- Live GitHub Stars & Demo Page Views / Visitors ---
+  function fmtNum(n) {
+    const v = Number(n);
+    if (!Number.isFinite(v)) return "--";
+    return v.toLocaleString("en-US");
+  }
+  function renderStars(count) {
+    const txt = fmtNum(count);
+    ["ghStarTop", "ghStarBanner", "ghStarFooter", "ghStarModal"].forEach(id => {
+      const el = $(id);
+      if (el) { el.textContent = txt; el.classList.remove("hidden"); }
+    });
+    if ($("footerStarsVal")) $("footerStarsVal").textContent = txt;
+  }
+  async function loadGitHubStars() {
+    try {
+      const cached = JSON.parse(localStorage.getItem("supervsr_gh_stars_cache") || "null");
+      if (cached && typeof cached.stars === "number") renderStars(cached.stars);
+      if (cached && Date.now() - cached.ts < 300000) return;
+    } catch (_) {}
+    try {
+      const res = await fetch("https://api.github.com/repos/chxy95/SuperVSR", { headers: { Accept: "application/vnd.github+json" } });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (typeof data.stargazers_count === "number") {
+        renderStars(data.stargazers_count);
+        try { localStorage.setItem("supervsr_gh_stars_cache", JSON.stringify({ stars: data.stargazers_count, ts: Date.now() })); } catch (_) {}
+      }
+    } catch (_) {}
+  }
+
+  function renderViews(pv, uv) {
+    const pvStr = fmtNum(pv), uvStr = fmtNum(uv);
+    $("bannerViewsVal").textContent = pvStr;
+    $("bannerUvVal").textContent = uvStr;
+    $("footerViewsVal").textContent = pvStr;
+    $("footerUvVal").textContent = uvStr;
+  }
+  async function loadDemoViewCounter() {
+    const CACHE_KEY = "supervsr_vercount_cache_v1";
+    const UV_KEY = "supervsr_uv_seen_v1";
+    const CANONICAL_URL = "https://chxy95.github.io/SuperVSR/";
+    let hadCache = false;
+    try {
+      const c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+      if (c && (c.pv > 0 || c.uv > 0)) { renderViews(c.pv, c.uv); hadCache = true; }
+    } catch (_) {}
+
+    let isNewUv = true;
+    try {
+      if (localStorage.getItem(UV_KEY) === "1") isNewUv = false;
+      else localStorage.setItem(UV_KEY, "1");
+    } catch (_) {}
+
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 5500);
+    try {
+      const res = await fetch("https://events.vercount.one/api/v2/log", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: CANONICAL_URL, isNewUv }),
+        signal: ctrl.signal,
+      });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      const d = json && json.data ? json.data : json;
+      const pv = Number(d?.page_pv ?? d?.site_pv ?? 0);
+      const uv = Number(d?.site_uv ?? 0);
+      if (pv > 0 || uv > 0) {
+        renderViews(pv, uv);
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ pv, uv, ts: Date.now() })); } catch (_) {}
+        return;
+      }
+    } catch (_) {
+      clearTimeout(timer);
+    }
+    if (!hadCache) {
+      $("bannerViewsWrap").classList.add("hidden");
+      const fb = $("bannerViewsFallback");
+      fb.src = "https://hits.sh/chxy95.github.io/SuperVSR.svg?style=flat-square&label=Views&color=0284c7&labelColor=192131";
+      fb.classList.remove("hidden");
+    }
+  }
+
   window.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !$("contactModal").classList.contains("hidden")) { closeContactModal(); return; }
     if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
     if (e.code === "Space") { e.preventDefault(); if (isPlaying) pauseAll(); else playAllSynchronized(); }
     else if (e.key === "f" || e.key === "F") { e.preventDefault(); $("btnFullscreen").click(); }
@@ -1157,6 +1612,8 @@
   applyLanguage();
   applyFilters();
   if (filteredClips.length) selectClip(filteredClips[0].id);
+  loadGitHubStars();
+  loadDemoViewCounter();
   requestAnimationFrame(tick);
 })();
 </script>
