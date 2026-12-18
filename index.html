@@ -113,34 +113,38 @@
   .views-fallback-img { height: 20px; border-radius: 5px; display: block; }
 
   .site-footer {
-    margin-top: 22px;
+    margin-top: 18px;
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 18px 20px;
-    display: grid;
-    grid-template-columns: 1.25fr 1.1fr 1.1fr;
-    gap: 18px;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
   }
-  @media (max-width: 960px) { .site-footer { grid-template-columns: 1fr; } }
-  .footer-col h3 {
-    font-size: 13.5px; font-weight: 800; color: #f8fafc; margin-bottom: 7px;
+  .footer-stats-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footer-stats-info h3 {
+    font-size: 13.5px; font-weight: 800; color: #f8fafc; margin-bottom: 4px;
     display: flex; align-items: center; gap: 6px;
   }
-  .footer-col p { font-size: 12px; color: var(--muted); line-height: 1.6; }
-  .footer-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+  .footer-stats-info p { font-size: 12px; color: var(--muted); line-height: 1.5; }
   .footer-stat-row {
-    display: flex; gap: 10px; flex-wrap: wrap; margin-top: 9px; align-items: center;
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
   }
   .footer-stat-box {
     background: var(--panel2); border: 1px solid var(--border); border-radius: 9px;
-    padding: 7px 11px; min-width: 112px;
+    padding: 7px 14px; min-width: 122px;
   }
   .footer-stat-lbl { font-size: 10.5px; color: var(--muted); font-weight: 600; }
   .footer-stat-val { font-size: 16px; font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #7dd3fc; margin-top: 2px; }
   .footer-stat-val.green { color: #4ade80; }
   .footer-bottom {
-    grid-column: 1 / -1;
     border-top: 1px solid var(--border);
     padding-top: 11px;
     display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
@@ -590,32 +594,11 @@
   </div>
 
   <footer class="site-footer" id="siteFooter">
-    <div class="footer-col">
-      <h3 id="fHeadGh">⭐ 支持 SuperVSR 项目</h3>
-      <p id="fDescGh">如果这个消费级显卡实时 4K 视频复原展示页对你有启发或帮助，欢迎前往 GitHub 主页点亮 Star，关注后续更新与技术进展！</p>
-      <div class="footer-actions">
-        <a class="btn gh-star-btn" href="https://github.com/chxy95/SuperVSR" target="_blank" rel="noopener">
-          <svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          <span id="lblFooterStar">Star on GitHub</span>
-          <span class="star-badge hidden" id="ghStarFooter">0</span>
-        </a>
-        <a class="btn" id="btnFooterIssues" href="https://github.com/chxy95/SuperVSR/issues" target="_blank" rel="noopener">💬 GitHub Issues</a>
+    <div class="footer-stats-bar">
+      <div class="footer-stats-info">
+        <h3 id="fHeadStats">📊 Demo 访问统计</h3>
+        <p id="fDescStats">实时统计本交互对比展示页的累计观看次数、独立访客数与 GitHub Stars</p>
       </div>
-    </div>
-
-    <div class="footer-col">
-      <h3 id="fHeadContact">✉ 联系作者与合作</h3>
-      <p id="fDescContact">学术交流、产业合作、技术咨询或任何建议，欢迎直接发邮件或提交 GitHub Issue：</p>
-      <div class="footer-actions">
-        <a class="btn contact-btn" href="mailto:chxy95@gmail.com">✉ chxy95@gmail.com</a>
-        <button class="btn" id="btnFooterCopyEmail">📋 复制邮箱</button>
-        <button class="btn" id="btnFooterCopyBib">📖 复制 BibTeX</button>
-      </div>
-    </div>
-
-    <div class="footer-col">
-      <h3 id="fHeadStats">📊 Demo 访问统计</h3>
-      <p id="fDescStats">实时统计本交互对比展示页的累计观看次数与独立访客数：</p>
       <div class="footer-stat-row">
         <div class="footer-stat-box">
           <div class="footer-stat-lbl" id="fLblPv">累计浏览 (PV)</div>
@@ -977,18 +960,12 @@
     $("lblTopStar").textContent = L.topStar;
     $("lblViews").textContent = L.lblViews;
     $("lblVisitors").textContent = L.lblVisitors;
-    $("fHeadGh").textContent = L.fHeadGh;
-    $("fDescGh").textContent = L.fDescGh;
-    $("fHeadContact").textContent = L.fHeadContact;
-    $("fDescContact").textContent = L.fDescContact;
     $("fHeadStats").textContent = L.fHeadStats;
     $("fDescStats").textContent = L.fDescStats;
     $("fLblPv").textContent = L.fLblPv;
     $("fLblUv").textContent = L.fLblUv;
     $("fLblStars").textContent = L.fLblStars;
     $("fBottomNote").textContent = L.fBottomNote;
-    $("btnFooterCopyEmail").textContent = L.copyEmail;
-    $("btnFooterCopyBib").textContent = L.copyBib;
     $("modalTitle").textContent = L.modalTitle;
     $("mSecGh").textContent = L.mSecGh;
     $("lblModalStar").textContent = L.lblModalStar;
@@ -1460,9 +1437,7 @@
     }
   }
   const BIBTEX_STR = $("bibtexCode").textContent;
-  $("btnFooterCopyEmail").addEventListener("click", e => copyWithFeedback(e.currentTarget, "chxy95@gmail.com", "copyEmail"));
   $("btnModalCopyEmail").addEventListener("click", e => copyWithFeedback(e.currentTarget, "chxy95@gmail.com", "copyEmail"));
-  $("btnFooterCopyBib").addEventListener("click", e => copyWithFeedback(e.currentTarget, BIBTEX_STR, "copyBib"));
   $("btnModalCopyBib").addEventListener("click", e => copyWithFeedback(e.currentTarget, BIBTEX_STR, "copyBib"));
 
   // --- Live GitHub Stars & Demo Page Views / Visitors ---
@@ -1473,7 +1448,7 @@
   }
   function renderStars(count) {
     const txt = fmtNum(count);
-    ["ghStarTop", "ghStarFooter", "ghStarModal"].forEach(id => {
+    ["ghStarTop", "ghStarModal"].forEach(id => {
       const el = $(id);
       if (el) { el.textContent = txt; el.classList.remove("hidden"); }
     });
