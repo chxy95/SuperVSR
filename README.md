@@ -5,6 +5,8 @@
 ### Real-Time 4K Video Restoration on Consumer GPUs
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Interactive%204K%20Showcase-0284c7?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chxy95.github.io/SuperVSR/)
+[![GitHub Stars](https://img.shields.io/github/stars/chxy95/SuperVSR?style=for-the-badge&logo=github&color=f59e0b)](https://github.com/chxy95/SuperVSR/stargazers)
+[![Demo Views](https://hits.sh/chxy95.github.io/SuperVSR.svg?style=for-the-badge&label=Demo%20Views&color=0ea5e9&labelColor=1e293b)](https://chxy95.github.io/SuperVSR/)
 [![RTX 5090](https://img.shields.io/badge/RTX%205090-~25%20FPS%204K%20%7C%2032%20FPS%201080p-22c55e?style=for-the-badge&logo=nvidia&logoColor=white)](https://chxy95.github.io/SuperVSR/)
 [![RTX 4080](https://img.shields.io/badge/RTX%204080%2016GB-VRAM%20Friendly%20(%E2%89%A413GB)-38bdf8?style=for-the-badge&logo=nvidia&logoColor=white)](https://chxy95.github.io/SuperVSR/)
 
