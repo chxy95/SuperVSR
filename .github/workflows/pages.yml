@@ -1,5 +1,5 @@
 name: Deploy SuperVSR Showcase to GitHub Pages
-# Deploy trigger v7 (2026-12-18: simplify footer to Demo Stats only)
+# Deploy trigger v8 (2026-12-18: revert all x1 restoration clips to M5-Stable, fix long-take titles)
 
 on:
   push:
