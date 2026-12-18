@@ -26,7 +26,7 @@
 
 > **[Open SuperVSR Live Showcase → https://chxy95.github.io/SuperVSR/](https://chxy95.github.io/SuperVSR/)**
 
-Explore **25 curated real-world and public benchmark video comparisons** (`×4 / ×3 / ×2 / ×1`, covering `540p→4K`, `720p→4K`, `1080p→4K`, `4:3 480p→1920p`, `MCL-JCV`, `UDM10`, `VideoLQ`, and `720p/1080p` noisy restoration) directly in your browser:
+Explore **26 curated real-world and public benchmark video comparisons** (`×4 / ×3 / ×2 / ×1`, covering `480p/540p→4K`, `720p→4K`, `1080p→4K`, `4:3 480p→1920p`, `MCL-JCV`, `UDM10`, `VideoLQ`, and `720p/1080p` noisy restoration) directly in your browser:
 
 - **Curtain Wipe / Side-by-Side / Instant Flash (`1`/`2`)** comparison modes
 - **`1×–8×` Synchronized Mouse-Wheel Zoom & Drag Pan** + **Fullscreen (`F`)** inspection

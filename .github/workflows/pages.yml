@@ -1,5 +1,5 @@
 name: Deploy SuperVSR Showcase to GitHub Pages
-# Deploy trigger v8 (2026-12-18: revert all x1 restoration clips to M5-Stable, fix long-take titles)
+# Deploy trigger v9 (2026-12-18: add x4_pet_480to4k 4K RouteB clip -> 26 clips)
 
 on:
   push:
