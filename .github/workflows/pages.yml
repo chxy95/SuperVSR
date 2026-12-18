@@ -1,5 +1,5 @@
 name: Deploy SuperVSR Showcase to GitHub Pages
-# Deploy trigger v5 (2026-12-18: remove redundant banner, topbar views pill, match sidebar height)
+# Deploy trigger v6 (2026-12-18: retry deploy after transient deploy-pages failure)
 
 on:
   push:
