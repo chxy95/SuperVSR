@@ -669,7 +669,7 @@
   </div>
 </div>
 
-<script src="manifest.js?v=20261218b"></script>
+<script src="manifest.js?v=20261218c"></script>
 <script>
 (async function() {
   let manifest = window.SHOWCASE_MANIFEST;
@@ -680,6 +680,7 @@
 
   const FEATURED_IDS = new Set([
     "x4_scenic_540to4k",
+    "x4_pet_480to4k",
     "x4_real4x3_001_480to1920",
     "x4_udm10_002_heavy",
     "x4_mcl_src03_270to1080",
@@ -690,11 +691,12 @@
   ]);
   const FEATURED_PRIORITY = {
     "x4_scenic_540to4k": 0,
-    "x4_real4x3_001_480to1920": 1,
-    "x4_udm10_002_heavy": 2,
-    "x4_mcl_src03_270to1080": 3,
-    "x4_real4x3_002_480to1920": 4,
-    "x4_videolq_003_heavy": 5,
+    "x4_pet_480to4k": 1,
+    "x4_real4x3_001_480to1920": 2,
+    "x4_udm10_002_heavy": 3,
+    "x4_mcl_src03_270to1080": 4,
+    "x4_real4x3_002_480to1920": 5,
+    "x4_videolq_003_heavy": 6,
     "x3_mcl_src10_720to4k": 0,
     "x2_portrait_1080to4k": 0,
     "x2_landscape_1080to4k": 1,
@@ -703,6 +705,7 @@
 
   const EN_TITLES = {
     "x4_scenic_540to4k": ["Wildlife Scenic Long Take · 540p→4K ×4 (6.0s)", "4K Wildlife ×4"],
+    "x4_pet_480to4k": ["Cat & Dog Fur Close-up · 480p→4K ×4 (6.0s)", "4K Pet Fur ×4"],
     "x4_real4x3_001_480to1920": ["Classic 4:3 Footage 001 · 480p→1920p ×4 (3.6s)", "4:3 Real-World ×4"],
     "x4_real4x3_002_480to1920": ["Classic 4:3 Footage 002 · 480p→1920p ×4 (3.6s)", "4:3 Real-World ×4"],
     "x4_udm10_000_heavy": ["UDM10_000 Heavy Degradation · 176p→704p ×4 (2.0s)", "UDM10 Heavy ×4"],

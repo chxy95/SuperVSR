@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-18 17:56:58",
   "model": "SuperVSR: Real-Time 4K Video Restoration on Consumer GPUs",
-  "total_clips": 25,
+  "total_clips": 26,
   "clips": [
     {
       "id": "x4_mcl_src03_270to1080",
@@ -505,6 +505,42 @@
         "thumb": "videos/x4_scenic_540to4k/thumb.jpg",
         "input": "videos/x4_scenic_540to4k/input.mp4",
         "supervsr": "videos/x4_scenic_540to4k/supervsr.mp4"
+      }
+    },
+    {
+      "id": "x4_pet_480to4k",
+      "title": "萌宠猫狗毛发 · 480p→4K ×4 (6.0s)",
+      "category": "4K 萌宠超分",
+      "scale": "x4",
+      "duration_s": 6.04,
+      "duration_bucket": "long",
+      "fps_src": 24.0,
+      "frames": 145,
+      "in_wh": [
+        854,
+        480
+      ],
+      "out_wh": [
+        3840,
+        2160
+      ],
+      "rtx5090": {
+        "fps": 24.69,
+        "clip_fps": 23.86,
+        "wall_s": 6.076,
+        "vram_gb": 14.0,
+        "peak_vram_gb": 15.75,
+        "watts": 272.1
+      },
+      "rtx4080_est": {
+        "fps": 10.88,
+        "clip_fps": 10.51,
+        "vram_gb": 12.6
+      },
+      "files": {
+        "thumb": "videos/x4_pet_480to4k/thumb.jpg",
+        "input": "videos/x4_pet_480to4k/input.mp4",
+        "supervsr": "videos/x4_pet_480to4k/supervsr.mp4"
       }
     },
     {
