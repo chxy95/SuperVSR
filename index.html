@@ -102,44 +102,15 @@
   .brand-link:hover { color: #7dd3fc; }
   .gh-icon { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
 
-  .project-banner {
-    background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(25, 33, 49, 0.96) 45%, rgba(245, 158, 11, 0.11));
-    border: 1px solid rgba(56, 189, 248, 0.36);
-    border-radius: 12px;
-    padding: 11px 15px;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
-  }
-  .project-banner-left {
-    display: flex; align-items: center; gap: 11px; flex-wrap: wrap; min-width: 0;
-  }
-  .project-banner-tag {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
-    background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
-    white-space: nowrap;
-  }
-  .project-banner-text {
-    font-size: 13px; color: #dbe7f5; font-weight: 500;
-  }
-  .project-banner-text strong { color: #fef08a; }
-  .project-banner-actions {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  }
   .views-pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 700;
-    background: rgba(11, 14, 20, 0.72); border: 1px solid rgba(148, 163, 184, 0.35); color: #cbd5e1;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: var(--panel2); border: 1px solid rgba(56, 189, 248, 0.38); color: #cbd5e1;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   .views-pill .v-num { color: #38bdf8; font-weight: 800; }
   .views-pill .v-uv { color: #4ade80; font-weight: 800; }
-  .views-fallback-img { height: 22px; border-radius: 5px; display: block; }
+  .views-fallback-img { height: 20px; border-radius: 5px; display: block; }
 
   .site-footer {
     margin-top: 22px;
@@ -245,14 +216,22 @@
   }
   .search-input:focus { border-color: var(--accent); }
 
-  .workspace { display: grid; grid-template-columns: 355px 1fr; gap: 14px; align-items: start; }
+  .workspace { display: grid; grid-template-columns: 355px 1fr; gap: 14px; align-items: stretch; }
   .workspace.wide { grid-template-columns: 1fr; }
   .workspace.wide .sidebar { display: none; }
-  @media (max-width: 1180px) { .workspace { grid-template-columns: 1fr; } }
 
   .sidebar {
     background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-    max-height: calc(100vh - 170px); overflow-y: auto; padding: 8px;
+    height: 0; min-height: 100%; overflow-y: auto; padding: 8px;
+    scrollbar-width: thin; scrollbar-color: #334155 transparent;
+  }
+  .sidebar::-webkit-scrollbar { width: 6px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+  .sidebar::-webkit-scrollbar-thumb:hover { background: #475569; }
+  @media (max-width: 1180px) {
+    .workspace { grid-template-columns: 1fr; }
+    .sidebar { height: auto; min-height: 0; max-height: 360px; }
   }
   .clip-item {
     display: flex; gap: 10px; padding: 8px; border-radius: 9px; cursor: pointer;
@@ -409,12 +388,16 @@
   <div class="top-actions">
     <span class="pill-badge green" id="statTotal">25 个样片</span>
     <span class="pill-badge red" id="statUdm">5 个重退化基准</span>
+    <span class="views-pill" id="topViewsPill" title="Live Demo Views & Unique Visitors">
+      <span id="topViewsWrap">👁 <span id="lblViews">访问量</span> <span class="v-num" id="topViewsVal">--</span> · <span id="lblVisitors">访客</span> <span class="v-uv" id="topUvVal">--</span></span>
+      <img class="views-fallback-img hidden" id="topViewsFallback" alt="Demo Views" />
+    </span>
     <button class="btn lang-btn" id="btnLang" title="Switch Chinese / English">EN / 中文</button>
     <button class="btn" id="btnToggleHero">▴ 收起概览</button>
     <button class="btn" id="btnToggleSidebar">◀ 隐藏列表</button>
     <button class="btn active" id="btnViewStage">对比播放器</button>
     <button class="btn" id="btnViewTable">全量性能总表</button>
-    <button class="btn contact-btn" id="btnOpenContact">✉ 联系作者</button>
+    <button class="btn contact-btn" id="btnOpenContact">✉ 联系与合作</button>
     <a class="btn gh-star-btn" id="btnTopGhStar" href="https://github.com/chxy95/SuperVSR" target="_blank" rel="noopener">
       <svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       <span id="lblTopStar">⭐ Star on GitHub</span>
@@ -424,25 +407,6 @@
 </div>
 
 <div class="container">
-  <div class="project-banner" id="projectBanner">
-    <div class="project-banner-left">
-      <span class="project-banner-tag" id="bannerTag">🚀 GitHub 开源主页</span>
-      <span class="project-banner-text" id="bannerText">觉得效果不错？欢迎前往 <strong>GitHub 点个 Star ⭐</strong> 支持项目，也欢迎交流合作或提 Issue 反馈！</span>
-    </div>
-    <div class="project-banner-actions">
-      <div class="views-pill" id="bannerViewsPill" title="Live Demo Views & Unique Visitors">
-        <span id="bannerViewsWrap">👁 <span id="lblViews">访问量</span> <span class="v-num" id="bannerViewsVal">--</span> · <span id="lblVisitors">访客</span> <span class="v-uv" id="bannerUvVal">--</span></span>
-        <img class="views-fallback-img hidden" id="bannerViewsFallback" alt="Demo Views" />
-      </div>
-      <a class="btn gh-star-btn" href="https://github.com/chxy95/SuperVSR" target="_blank" rel="noopener">
-        <svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        <span id="lblBannerStar">前往 GitHub 给个 Star</span>
-        <span class="star-badge hidden" id="ghStarBanner">0</span>
-      </a>
-      <a class="btn" id="btnBannerIssues" href="https://github.com/chxy95/SuperVSR/issues" target="_blank" rel="noopener">💬 Issues / 反馈</a>
-      <button class="btn contact-btn" id="btnBannerContact">✉ 联系与合作</button>
-    </div>
-  </div>
   <div class="hero-strip" id="heroStrip">
     <div class="hero-card hi-green">
       <div class="hero-label" id="hLbl1">4K UHD (×2 / ×3 / ×4)</div>
@@ -817,11 +781,8 @@
       sub5090: c => `整片实测 ${c.rtx5090.clip_fps} FPS (${c.rtx5090.wall_s}s) · 峰值显存 ${c.rtx5090.peak_vram_gb}G · ${c.rtx5090.watts}W`,
       sub4080: c => `整片约 ${c.rtx4080_est.clip_fps} FPS · 消费级 16GB 显存充裕`,
       th: ["倍率", "样片标题", "输入分辨率", "输出分辨率", "时长 / 帧数", "RTX 5090 稳态 FPS", "RTX 5090 整片 FPS", "RTX 5090 显存", "RTX 4080 预估 FPS", "RTX 4080 预估显存", "操作"],
-      btnContact: "✉ 联系作者", topStar: "⭐ Star on GitHub",
-      bannerTag: "🚀 GitHub 项目主页",
-      bannerText: "觉得效果不错？欢迎前往 <strong>GitHub 点个 Star ⭐</strong> 支持项目，也欢迎邮件或 Issue 交流合作！",
+      btnContact: "✉ 联系与合作", topStar: "⭐ Star on GitHub",
       lblViews: "访问量", lblVisitors: "访客",
-      bannerStar: "前往 GitHub 点 Star", bannerIssues: "💬 Issues / 反馈", bannerContact: "✉ 联系与合作",
       fHeadGh: "⭐ 支持 SuperVSR 项目",
       fDescGh: "如果这个消费级显卡实时 4K 视频复原展示页对你有启发或帮助，欢迎前往 GitHub 主页点亮 Star，关注后续更新与技术进展！",
       fHeadContact: "✉ 联系作者与合作",
@@ -872,11 +833,8 @@
       sub5090: c => `Whole-clip ${c.rtx5090.clip_fps} FPS (${c.rtx5090.wall_s}s) · Peak VRAM ${c.rtx5090.peak_vram_gb}G · ${c.rtx5090.watts}W`,
       sub4080: c => `Clip est. ~${c.rtx4080_est.clip_fps} FPS · Consumer 16GB VRAM ready`,
       th: ["Scale", "Clip Title", "Input Res", "Output Res", "Duration / Frames", "RTX 5090 FPS", "RTX 5090 Clip FPS", "RTX 5090 VRAM", "RTX 4080 Est. FPS", "RTX 4080 Est. VRAM", "Action"],
-      btnContact: "✉ Contact", topStar: "⭐ Star on GitHub",
-      bannerTag: "🚀 GitHub Project",
-      bannerText: "Enjoying this real-time 4K showcase? <strong>Star us on GitHub ⭐</strong> to support SuperVSR, or reach out for collaborations!",
+      btnContact: "✉ Contact & Collab", topStar: "⭐ Star on GitHub",
       lblViews: "Views", lblVisitors: "Visitors",
-      bannerStar: "Star on GitHub", bannerIssues: "💬 Issues / Feedback", bannerContact: "✉ Contact Author",
       fHeadGh: "⭐ Support SuperVSR",
       fDescGh: "If you find this real-time 4K video restoration showcase useful, please consider starring the repository on GitHub!",
       fHeadContact: "✉ Contact & Collaboration",
@@ -1017,13 +975,8 @@
     thIds.forEach((id, i) => { $(id).textContent = L.th[i]; });
     $("btnOpenContact").textContent = L.btnContact;
     $("lblTopStar").textContent = L.topStar;
-    $("bannerTag").textContent = L.bannerTag;
-    $("bannerText").innerHTML = L.bannerText;
     $("lblViews").textContent = L.lblViews;
     $("lblVisitors").textContent = L.lblVisitors;
-    $("lblBannerStar").textContent = L.bannerStar;
-    $("btnBannerIssues").textContent = L.bannerIssues;
-    $("btnBannerContact").textContent = L.bannerContact;
     $("fHeadGh").textContent = L.fHeadGh;
     $("fDescGh").textContent = L.fDescGh;
     $("fHeadContact").textContent = L.fHeadContact;
@@ -1488,7 +1441,6 @@
   function openContactModal() { $("contactModal").classList.remove("hidden"); }
   function closeContactModal() { $("contactModal").classList.add("hidden"); }
   $("btnOpenContact").addEventListener("click", openContactModal);
-  $("btnBannerContact").addEventListener("click", openContactModal);
   $("btnCloseModal").addEventListener("click", closeContactModal);
   $("contactModal").addEventListener("click", e => { if (e.target === $("contactModal")) closeContactModal(); });
 
@@ -1521,7 +1473,7 @@
   }
   function renderStars(count) {
     const txt = fmtNum(count);
-    ["ghStarTop", "ghStarBanner", "ghStarFooter", "ghStarModal"].forEach(id => {
+    ["ghStarTop", "ghStarFooter", "ghStarModal"].forEach(id => {
       const el = $(id);
       if (el) { el.textContent = txt; el.classList.remove("hidden"); }
     });
@@ -1546,8 +1498,8 @@
 
   function renderViews(pv, uv) {
     const pvStr = fmtNum(pv), uvStr = fmtNum(uv);
-    $("bannerViewsVal").textContent = pvStr;
-    $("bannerUvVal").textContent = uvStr;
+    $("topViewsVal").textContent = pvStr;
+    $("topUvVal").textContent = uvStr;
     $("footerViewsVal").textContent = pvStr;
     $("footerUvVal").textContent = uvStr;
   }
@@ -1591,8 +1543,8 @@
       clearTimeout(timer);
     }
     if (!hadCache) {
-      $("bannerViewsWrap").classList.add("hidden");
-      const fb = $("bannerViewsFallback");
+      $("topViewsWrap").classList.add("hidden");
+      const fb = $("topViewsFallback");
       fb.src = "https://hits.sh/chxy95.github.io/SuperVSR.svg?style=flat-square&label=Views&color=0284c7&labelColor=192131";
       fb.classList.remove("hidden");
     }
