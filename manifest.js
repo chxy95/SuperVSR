@@ -473,8 +473,8 @@ window.SHOWCASE_MANIFEST = {
     },
     {
       "id": "x4_scenic_540to4k",
-      "title": "风景长镜头 · 540p→4K ×4 (6.0s)",
-      "category": "4K 风景超分",
+      "title": "野外自然长镜头 · 540p→4K ×4 (6.0s)",
+      "category": "4K 野外超分",
       "scale": "x4",
       "duration_s": 6.04,
       "duration_bucket": "long",
@@ -653,7 +653,7 @@ window.SHOWCASE_MANIFEST = {
     },
     {
       "id": "x2_landscape_1080to4k",
-      "title": "自然风景长镜头 · 1080p→4K ×2 (8.0s)",
+      "title": "室内人像长镜头 · 1080p→4K ×2 (8.0s)",
       "category": "4K 长镜头超分",
       "scale": "x2",
       "duration_s": 8.04,
