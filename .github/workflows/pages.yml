@@ -1,5 +1,5 @@
 name: Deploy SuperVSR Showcase to GitHub Pages
-# Deploy trigger v6 (2026-12-18: retry deploy after transient deploy-pages failure)
+# Deploy trigger v7 (2026-12-18: simplify footer to Demo Stats only)
 
 on:
   push:
