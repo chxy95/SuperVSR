@@ -1,481 +1,149 @@
 {
-  "generated_at": "2026-12-18 17:56:58",
-  "model": "SuperVSR: Real-Time 4K Video Restoration on Consumer GPUs",
-  "total_clips": 26,
+  "version": "v2",
+  "generated_at": "2026-12-30 15:53:10",
+  "model": "SuperVSR v2: Real-Time 4K Controllable Video Restoration on Consumer GPUs",
+  "total_clips": 18,
+  "slider_stops": [
+    {
+      "key": "fidelity",
+      "value": -1.0,
+      "label_zh": "高保真去噪 (-1.0)",
+      "label_en": "Fidelity (-1.0)",
+      "short_zh": "保真 -1.0",
+      "short_en": "Fidelity -1.0"
+    },
+    {
+      "key": "balanced",
+      "value": 0.0,
+      "label_zh": "均衡默认 (0.0)",
+      "label_en": "Balanced (0.0)",
+      "short_zh": "均衡 0.0",
+      "short_en": "Balanced 0.0"
+    },
+    {
+      "key": "crisp",
+      "value": 0.5,
+      "label_zh": "清晰甜点 (+0.5)",
+      "label_en": "Crisp (+0.5)",
+      "short_zh": "清晰 +0.5",
+      "short_en": "Crisp +0.5"
+    },
+    {
+      "key": "detail",
+      "value": 1.0,
+      "label_zh": "极致细节 (+1.0)",
+      "label_en": "Detail (+1.0)",
+      "short_zh": "细节 +1.0",
+      "short_en": "Detail +1.0"
+    }
+  ],
   "clips": [
     {
-      "id": "x4_mcl_src03_270to1080",
-      "title": "MCL-JCV videoSRC03 · 270p→1080p ×4 (4.8s)",
-      "category": "MCL-JCV ×4 超分",
+      "id": "aigc_pets_480to4k",
+      "title_zh": "AIGC 萌宠奔跑 · 480p→4K ×4 (4.0s)",
+      "title_en": "AI-Generated Cat & Dog · 480p→4K ×4 (4.0s)",
+      "cat_zh": "AIGC 4K 细节再生",
+      "cat_en": "AIGC → 4K",
       "scale": "x4",
-      "duration_s": 4.83,
-      "duration_bucket": "long",
-      "fps_src": 30.0,
-      "frames": 145,
-      "in_wh": [
-        480,
-        270
-      ],
-      "out_wh": [
-        1920,
-        1080
-      ],
-      "rtx5090": {
-        "fps": 32.12,
-        "clip_fps": 31.05,
-        "wall_s": 4.67,
-        "vram_gb": 11.5,
-        "peak_vram_gb": 14.12,
-        "watts": 399.9
-      },
-      "rtx4080_est": {
-        "fps": 14.47,
-        "clip_fps": 13.99,
-        "vram_gb": 11.4
-      },
-      "files": {
-        "thumb": "videos/x4_mcl_src03_270to1080/thumb.jpg",
-        "input": "videos/x4_mcl_src03_270to1080/input.mp4",
-        "supervsr": "videos/x4_mcl_src03_270to1080/supervsr.mp4"
-      }
-    },
-    {
-      "id": "x4_mcl_src10_270to1080",
-      "title": "MCL-JCV videoSRC10 · 270p→1080p ×4 (4.8s)",
-      "category": "MCL-JCV ×4 超分",
-      "scale": "x4",
-      "duration_s": 4.83,
-      "duration_bucket": "long",
-      "fps_src": 30.0,
-      "frames": 145,
-      "in_wh": [
-        480,
-        270
-      ],
-      "out_wh": [
-        1920,
-        1080
-      ],
-      "rtx5090": {
-        "fps": 31.78,
-        "clip_fps": 30.72,
-        "wall_s": 4.72,
-        "vram_gb": 14.12,
-        "peak_vram_gb": 14.12,
-        "watts": 434.7
-      },
-      "rtx4080_est": {
-        "fps": 14.32,
-        "clip_fps": 13.84,
-        "vram_gb": 11.4
-      },
-      "files": {
-        "thumb": "videos/x4_mcl_src10_270to1080/thumb.jpg",
-        "input": "videos/x4_mcl_src10_270to1080/input.mp4",
-        "supervsr": "videos/x4_mcl_src10_270to1080/supervsr.mp4"
-      }
-    },
-    {
-      "id": "x4_mcl_src12_270to1080",
-      "title": "MCL-JCV videoSRC12 · 270p→1080p ×4 (4.8s)",
-      "category": "MCL-JCV ×4 超分",
-      "scale": "x4",
-      "duration_s": 4.83,
-      "duration_bucket": "long",
-      "fps_src": 30.0,
-      "frames": 145,
-      "in_wh": [
-        480,
-        270
-      ],
-      "out_wh": [
-        1920,
-        1080
-      ],
-      "rtx5090": {
-        "fps": 31.1,
-        "clip_fps": 30.06,
-        "wall_s": 4.823,
-        "vram_gb": 14.12,
-        "peak_vram_gb": 14.12,
-        "watts": 432.1
-      },
-      "rtx4080_est": {
-        "fps": 14.01,
-        "clip_fps": 13.54,
-        "vram_gb": 11.4
-      },
-      "files": {
-        "thumb": "videos/x4_mcl_src12_270to1080/thumb.jpg",
-        "input": "videos/x4_mcl_src12_270to1080/input.mp4",
-        "supervsr": "videos/x4_mcl_src12_270to1080/supervsr.mp4"
-      }
-    },
-    {
-      "id": "x4_mcl_src19_270to1080",
-      "title": "MCL-JCV videoSRC19 · 270p→1080p ×4 (4.8s)",
-      "category": "MCL-JCV ×4 超分",
-      "scale": "x4",
-      "duration_s": 4.83,
-      "duration_bucket": "long",
-      "fps_src": 30.0,
-      "frames": 145,
-      "in_wh": [
-        480,
-        270
-      ],
-      "out_wh": [
-        1920,
-        1080
-      ],
-      "rtx5090": {
-        "fps": 31.73,
-        "clip_fps": 30.67,
-        "wall_s": 4.728,
-        "vram_gb": 14.12,
-        "peak_vram_gb": 14.12,
-        "watts": 445.3
-      },
-      "rtx4080_est": {
-        "fps": 14.29,
-        "clip_fps": 13.82,
-        "vram_gb": 11.4
-      },
-      "files": {
-        "thumb": "videos/x4_mcl_src19_270to1080/thumb.jpg",
-        "input": "videos/x4_mcl_src19_270to1080/input.mp4",
-        "supervsr": "videos/x4_mcl_src19_270to1080/supervsr.mp4"
-      }
-    },
-    {
-      "id": "x4_mcl_src22_270to1080",
-      "title": "MCL-JCV videoSRC22 · 270p→1080p ×4 (4.9s)",
-      "category": "MCL-JCV ×4 超分",
-      "scale": "x4",
-      "duration_s": 4.88,
-      "duration_bucket": "long",
+      "tag": "aigc",
+      "featured": true,
+      "recommended_slider": "detail",
+      "duration_s": 4.04,
+      "duration_bucket": "short",
       "fps_src": 24.0,
-      "frames": 117,
+      "frames": 97,
       "in_wh": [
-        480,
-        270
-      ],
-      "out_wh": [
-        1920,
-        1080
-      ],
-      "rtx5090": {
-        "fps": 31.51,
-        "clip_fps": 30.72,
-        "wall_s": 3.808,
-        "vram_gb": 14.12,
-        "peak_vram_gb": 14.12,
-        "watts": 451.9
-      },
-      "rtx4080_est": {
-        "fps": 14.19,
-        "clip_fps": 13.84,
-        "vram_gb": 11.4
-      },
-      "files": {
-        "thumb": "videos/x4_mcl_src22_270to1080/thumb.jpg",
-        "input": "videos/x4_mcl_src22_270to1080/input.mp4",
-        "supervsr": "videos/x4_mcl_src22_270to1080/supervsr.mp4"
-      }
-    },
-    {
-      "id": "x4_udm10_000_heavy",
-      "title": "UDM10_000 重退化· 176p→704p ×4 (29帧慢放2.0s)",
-      "category": "UDM10 重退化",
-      "scale": "x4",
-      "duration_s": 2.0,
-      "duration_bucket": "short",
-      "fps_src": 14.5,
-      "frames": 29,
-      "in_wh": [
-        312,
-        176
-      ],
-      "out_wh": [
-        1248,
-        704
-      ],
-      "rtx5090": {
-        "fps": 75.95,
-        "clip_fps": 73.38,
-        "wall_s": 0.395,
-        "vram_gb": 7.04,
-        "peak_vram_gb": 7.04,
-        "watts": 399.0
-      },
-      "rtx4080_est": {
-        "fps": 34.21,
-        "clip_fps": 33.05,
-        "vram_gb": 7.04
-      },
-      "files": {
-        "thumb": "videos/x4_udm10_000_heavy/thumb.jpg",
-        "input": "videos/x4_udm10_000_heavy/input.mp4",
-        "supervsr": "videos/x4_udm10_000_heavy/supervsr.mp4"
-      }
-    },
-    {
-      "id": "x4_udm10_001_heavy",
-      "title": "UDM10_001 重退化· 176p→704p ×4 (29帧慢放2.0s)",
-      "category": "UDM10 重退化",
-      "scale": "x4",
-      "duration_s": 2.0,
-      "duration_bucket": "short",
-      "fps_src": 14.5,
-      "frames": 29,
-      "in_wh": [
-        312,
-        176
-      ],
-      "out_wh": [
-        1248,
-        704
-      ],
-      "rtx5090": {
-        "fps": 75.95,
-        "clip_fps": 73.35,
-        "wall_s": 0.395,
-        "vram_gb": 7.04,
-        "peak_vram_gb": 7.04,
-        "watts": 344.4
-      },
-      "rtx4080_est": {
-        "fps": 34.21,
-        "clip_fps": 33.04,
-        "vram_gb": 7.04
-      },
-      "files": {
-        "thumb": "videos/x4_udm10_001_heavy/thumb.jpg",
-        "input": "videos/x4_udm10_001_heavy/input.mp4",
-        "supervsr": "videos/x4_udm10_001_heavy/supervsr.mp4"
-      }
-    },
-    {
-      "id": "x4_udm10_002_heavy",
-      "title": "UDM10_002 重退化建筑文字 · 176p→704p ×4 (29帧慢放2.0s)",
-      "category": "UDM10 重退化",
-      "scale": "x4",
-      "duration_s": 2.0,
-      "duration_bucket": "short",
-      "fps_src": 14.5,
-      "frames": 29,
-      "in_wh": [
-        312,
-        176
-      ],
-      "out_wh": [
-        1248,
-        704
-      ],
-      "rtx5090": {
-        "fps": 76.14,
-        "clip_fps": 73.54,
-        "wall_s": 0.394,
-        "vram_gb": 7.04,
-        "peak_vram_gb": 7.04,
-        "watts": 172.9
-      },
-      "rtx4080_est": {
-        "fps": 34.3,
-        "clip_fps": 33.13,
-        "vram_gb": 7.04
-      },
-      "files": {
-        "thumb": "videos/x4_udm10_002_heavy/thumb.jpg",
-        "input": "videos/x4_udm10_002_heavy/input.mp4",
-        "supervsr": "videos/x4_udm10_002_heavy/supervsr.mp4"
-      }
-    },
-    {
-      "id": "x4_udm10_008_heavy",
-      "title": "UDM10_008 重退化人像相机 · 176p→704p ×4 (29帧慢放2.0s)",
-      "category": "UDM10 重退化",
-      "scale": "x4",
-      "duration_s": 2.0,
-      "duration_bucket": "short",
-      "fps_src": 14.5,
-      "frames": 29,
-      "in_wh": [
-        312,
-        176
-      ],
-      "out_wh": [
-        1248,
-        704
-      ],
-      "rtx5090": {
-        "fps": 75.95,
-        "clip_fps": 73.48,
-        "wall_s": 0.395,
-        "vram_gb": 7.04,
-        "peak_vram_gb": 7.04,
-        "watts": 381.3
-      },
-      "rtx4080_est": {
-        "fps": 34.21,
-        "clip_fps": 33.1,
-        "vram_gb": 7.04
-      },
-      "files": {
-        "thumb": "videos/x4_udm10_008_heavy/thumb.jpg",
-        "input": "videos/x4_udm10_008_heavy/input.mp4",
-        "supervsr": "videos/x4_udm10_008_heavy/supervsr.mp4"
-      }
-    },
-    {
-      "id": "x4_videolq_003_heavy",
-      "title": "VideoLQ_003 真实重退化 · 240p→960p ×4 (3.6s)",
-      "category": "VideoLQ 重退化",
-      "scale": "x4",
-      "duration_s": 3.56,
-      "duration_bucket": "short",
-      "fps_src": 25.0,
-      "frames": 89,
-      "in_wh": [
-        320,
-        240
-      ],
-      "out_wh": [
-        1280,
-        960
-      ],
-      "rtx5090": {
-        "fps": 53.07,
-        "clip_fps": 52.47,
-        "wall_s": 1.696,
-        "vram_gb": 7.65,
-        "peak_vram_gb": 7.85,
-        "watts": 460.3
-      },
-      "rtx4080_est": {
-        "fps": 23.91,
-        "clip_fps": 23.64,
-        "vram_gb": 7.65
-      },
-      "files": {
-        "thumb": "videos/x4_videolq_003_heavy/thumb.jpg",
-        "input": "videos/x4_videolq_003_heavy/input.mp4",
-        "supervsr": "videos/x4_videolq_003_heavy/supervsr.mp4"
-      }
-    },
-    {
-      "id": "x4_real4x3_001_480to1920",
-      "title": "经典 4:3 实拍 001 · 480p→1920p ×4 (3.6s)",
-      "category": "4:3 实拍超分",
-      "scale": "x4",
-      "duration_s": 3.56,
-      "duration_bucket": "short",
-      "fps_src": 25.0,
-      "frames": 89,
-      "in_wh": [
-        640,
+        854,
         480
       ],
       "out_wh": [
-        2560,
+        3416,
         1920
       ],
       "rtx5090": {
-        "fps": 25.22,
-        "clip_fps": 24.93,
-        "wall_s": 3.569,
-        "vram_gb": 12.42,
-        "peak_vram_gb": 14.75,
-        "watts": 341.0
+        "fps": 29.1,
+        "vram_gb": 9.5,
+        "measured": true
+      },
+      "rtx4090_est": {
+        "fps": 23.2,
+        "vram_gb": 9.5
       },
       "rtx4080_est": {
-        "fps": 11.11,
-        "clip_fps": 10.98,
-        "vram_gb": 12.42
+        "fps": 17.2,
+        "vram_gb": 9.5
+      },
+      "rtx4070_est": {
+        "fps": 11.0,
+        "vram_gb": 9.2
       },
       "files": {
-        "thumb": "videos/x4_real4x3_001_480to1920/thumb.jpg",
-        "input": "videos/x4_real4x3_001_480to1920/input.mp4",
-        "supervsr": "videos/x4_real4x3_001_480to1920/supervsr.mp4"
+        "thumb": "videos/aigc_pets_480to4k/thumb.jpg",
+        "input": "videos/aigc_pets_480to4k/input.mp4",
+        "fidelity": "videos/aigc_pets_480to4k/fidelity.mp4",
+        "balanced": "videos/aigc_pets_480to4k/balanced.mp4",
+        "crisp": "videos/aigc_pets_480to4k/crisp.mp4",
+        "detail": "videos/aigc_pets_480to4k/detail.mp4"
       }
     },
     {
-      "id": "x4_real4x3_002_480to1920",
-      "title": "经典 4:3 实拍 002 · 480p→1920p ×4 (3.6s)",
-      "category": "4:3 实拍超分",
+      "id": "aigc_cinema_480to4k",
+      "title_zh": "AIGC 电影感人像 · 480p→4K ×4 (4.0s)",
+      "title_en": "AI-Generated Cinema Portrait · 480p→4K ×4 (4.0s)",
+      "cat_zh": "AIGC 4K 细节再生",
+      "cat_en": "AIGC → 4K",
       "scale": "x4",
-      "duration_s": 3.56,
+      "tag": "aigc",
+      "featured": true,
+      "recommended_slider": "detail",
+      "duration_s": 4.04,
       "duration_bucket": "short",
-      "fps_src": 25.0,
-      "frames": 89,
+      "fps_src": 24.0,
+      "frames": 97,
       "in_wh": [
-        640,
-        480
+        856,
+        478
       ],
       "out_wh": [
-        2560,
-        1920
+        3424,
+        1912
       ],
       "rtx5090": {
-        "fps": 25.19,
-        "clip_fps": 24.91,
-        "wall_s": 3.573,
-        "vram_gb": 14.75,
-        "peak_vram_gb": 14.75,
-        "watts": 356.9
+        "fps": 29.1,
+        "vram_gb": 9.5,
+        "measured": true
+      },
+      "rtx4090_est": {
+        "fps": 23.2,
+        "vram_gb": 9.5
       },
       "rtx4080_est": {
-        "fps": 11.1,
-        "clip_fps": 10.97,
-        "vram_gb": 12.6
+        "fps": 17.2,
+        "vram_gb": 9.5
+      },
+      "rtx4070_est": {
+        "fps": 11.0,
+        "vram_gb": 9.2
       },
       "files": {
-        "thumb": "videos/x4_real4x3_002_480to1920/thumb.jpg",
-        "input": "videos/x4_real4x3_002_480to1920/input.mp4",
-        "supervsr": "videos/x4_real4x3_002_480to1920/supervsr.mp4"
-      }
-    },
-    {
-      "id": "x4_mcl_src27_270to1080",
-      "title": "MCL-JCV 牧场奶牛 videoSRC27 · 270p→1080p ×4 (4.8s)",
-      "category": "270p→1080p ×4",
-      "scale": "x4",
-      "duration_s": 4.83,
-      "duration_bucket": "long",
-      "fps_src": 30.0,
-      "frames": 145,
-      "in_wh": [
-        480,
-        270
-      ],
-      "out_wh": [
-        1920,
-        1080
-      ],
-      "rtx5090": {
-        "fps": 31.51,
-        "clip_fps": 30.46,
-        "wall_s": 4.761,
-        "vram_gb": 14.12,
-        "peak_vram_gb": 14.12,
-        "watts": 447.7
-      },
-      "rtx4080_est": {
-        "fps": 14.19,
-        "clip_fps": 13.72,
-        "vram_gb": 11.4
-      },
-      "files": {
-        "thumb": "videos/x4_mcl_src27_270to1080/thumb.jpg",
-        "input": "videos/x4_mcl_src27_270to1080/input.mp4",
-        "supervsr": "videos/x4_mcl_src27_270to1080/supervsr.mp4"
+        "thumb": "videos/aigc_cinema_480to4k/thumb.jpg",
+        "input": "videos/aigc_cinema_480to4k/input.mp4",
+        "fidelity": "videos/aigc_cinema_480to4k/fidelity.mp4",
+        "balanced": "videos/aigc_cinema_480to4k/balanced.mp4",
+        "crisp": "videos/aigc_cinema_480to4k/crisp.mp4",
+        "detail": "videos/aigc_cinema_480to4k/detail.mp4"
       }
     },
     {
       "id": "x4_scenic_540to4k",
-      "title": "野外自然长镜头 · 540p→4K ×4 (6.0s)",
-      "category": "4K 野外超分",
+      "title_zh": "野生动物风光长镜 · 540p→4K ×4 (6.0s)",
+      "title_en": "Wildlife Scenic Long Take · 540p→4K ×4 (6.0s)",
+      "cat_zh": "4K 实拍 ×4 超分",
+      "cat_en": "4K Wildlife ×4",
       "scale": "x4",
+      "tag": "real4k",
+      "featured": true,
+      "recommended_slider": "crisp",
       "duration_s": 6.04,
       "duration_bucket": "long",
       "fps_src": 24.0,
@@ -489,65 +157,425 @@
         2160
       ],
       "rtx5090": {
-        "fps": 24.69,
-        "clip_fps": 23.86,
-        "wall_s": 6.076,
-        "vram_gb": 15.99,
-        "peak_vram_gb": 15.75,
-        "watts": 272.1
+        "fps": 29.1,
+        "vram_gb": 9.5,
+        "measured": true
+      },
+      "rtx4090_est": {
+        "fps": 23.2,
+        "vram_gb": 9.5
       },
       "rtx4080_est": {
-        "fps": 10.88,
-        "clip_fps": 10.51,
-        "vram_gb": 12.6
+        "fps": 17.2,
+        "vram_gb": 9.5
+      },
+      "rtx4070_est": {
+        "fps": 11.0,
+        "vram_gb": 9.2
       },
       "files": {
         "thumb": "videos/x4_scenic_540to4k/thumb.jpg",
         "input": "videos/x4_scenic_540to4k/input.mp4",
-        "supervsr": "videos/x4_scenic_540to4k/supervsr.mp4"
+        "fidelity": "videos/x4_scenic_540to4k/fidelity.mp4",
+        "balanced": "videos/x4_scenic_540to4k/balanced.mp4",
+        "crisp": "videos/x4_scenic_540to4k/crisp.mp4",
+        "detail": "videos/x4_scenic_540to4k/detail.mp4"
       }
     },
     {
-      "id": "x4_pet_480to4k",
-      "title": "萌宠猫狗毛发 · 480p→4K ×4 (6.0s)",
-      "category": "4K 萌宠超分",
+      "id": "x4_udm10_002_heavy",
+      "title_zh": "UDM10_002 建筑与文字重退化 · 176p→704p ×4 (2.0s)",
+      "title_en": "UDM10_002 Building & Text Heavy · 176p→704p ×4 (2.0s)",
+      "cat_zh": "UDM10 重退化基准",
+      "cat_en": "UDM10 Heavy ×4",
       "scale": "x4",
-      "duration_s": 6.04,
-      "duration_bucket": "long",
-      "fps_src": 24.0,
-      "frames": 145,
+      "tag": "heavy",
+      "featured": true,
+      "recommended_slider": "crisp",
+      "duration_s": 2.0,
+      "duration_bucket": "short",
+      "fps_src": 14.5,
+      "frames": 29,
       "in_wh": [
-        854,
+        312,
+        176
+      ],
+      "out_wh": [
+        1248,
+        704
+      ],
+      "rtx5090": {
+        "fps": 91.0,
+        "vram_gb": 5.8,
+        "measured": false
+      },
+      "rtx4090_est": {
+        "fps": 72.5,
+        "vram_gb": 5.8
+      },
+      "rtx4080_est": {
+        "fps": 54.0,
+        "vram_gb": 5.8
+      },
+      "rtx4070_est": {
+        "fps": 36.5,
+        "vram_gb": 5.8
+      },
+      "files": {
+        "thumb": "videos/x4_udm10_002_heavy/thumb.jpg",
+        "input": "videos/x4_udm10_002_heavy/input.mp4",
+        "fidelity": "videos/x4_udm10_002_heavy/fidelity.mp4",
+        "balanced": "videos/x4_udm10_002_heavy/balanced.mp4",
+        "crisp": "videos/x4_udm10_002_heavy/crisp.mp4",
+        "detail": "videos/x4_udm10_002_heavy/detail.mp4"
+      }
+    },
+    {
+      "id": "x4_udm10_001_heavy",
+      "title_zh": "UDM10_001 拱门结构重退化 · 176p→704p ×4 (2.0s)",
+      "title_en": "UDM10_001 Archway Heavy · 176p→704p ×4 (2.0s)",
+      "cat_zh": "UDM10 重退化基准",
+      "cat_en": "UDM10 Heavy ×4",
+      "scale": "x4",
+      "tag": "heavy",
+      "featured": false,
+      "recommended_slider": "crisp",
+      "duration_s": 2.0,
+      "duration_bucket": "short",
+      "fps_src": 14.5,
+      "frames": 29,
+      "in_wh": [
+        312,
+        176
+      ],
+      "out_wh": [
+        1248,
+        704
+      ],
+      "rtx5090": {
+        "fps": 91.0,
+        "vram_gb": 5.8,
+        "measured": false
+      },
+      "rtx4090_est": {
+        "fps": 72.5,
+        "vram_gb": 5.8
+      },
+      "rtx4080_est": {
+        "fps": 54.0,
+        "vram_gb": 5.8
+      },
+      "rtx4070_est": {
+        "fps": 36.5,
+        "vram_gb": 5.8
+      },
+      "files": {
+        "thumb": "videos/x4_udm10_001_heavy/thumb.jpg",
+        "input": "videos/x4_udm10_001_heavy/input.mp4",
+        "fidelity": "videos/x4_udm10_001_heavy/fidelity.mp4",
+        "balanced": "videos/x4_udm10_001_heavy/balanced.mp4",
+        "crisp": "videos/x4_udm10_001_heavy/crisp.mp4",
+        "detail": "videos/x4_udm10_001_heavy/detail.mp4"
+      }
+    },
+    {
+      "id": "x4_udm10_000_heavy",
+      "title_zh": "UDM10_000 纹理重退化 · 176p→704p ×4 (2.0s)",
+      "title_en": "UDM10_000 Texture Heavy · 176p→704p ×4 (2.0s)",
+      "cat_zh": "UDM10 重退化基准",
+      "cat_en": "UDM10 Heavy ×4",
+      "scale": "x4",
+      "tag": "heavy",
+      "featured": false,
+      "recommended_slider": "crisp",
+      "duration_s": 2.0,
+      "duration_bucket": "short",
+      "fps_src": 14.5,
+      "frames": 29,
+      "in_wh": [
+        312,
+        176
+      ],
+      "out_wh": [
+        1248,
+        704
+      ],
+      "rtx5090": {
+        "fps": 91.0,
+        "vram_gb": 5.8,
+        "measured": false
+      },
+      "rtx4090_est": {
+        "fps": 72.5,
+        "vram_gb": 5.8
+      },
+      "rtx4080_est": {
+        "fps": 54.0,
+        "vram_gb": 5.8
+      },
+      "rtx4070_est": {
+        "fps": 36.5,
+        "vram_gb": 5.8
+      },
+      "files": {
+        "thumb": "videos/x4_udm10_000_heavy/thumb.jpg",
+        "input": "videos/x4_udm10_000_heavy/input.mp4",
+        "fidelity": "videos/x4_udm10_000_heavy/fidelity.mp4",
+        "balanced": "videos/x4_udm10_000_heavy/balanced.mp4",
+        "crisp": "videos/x4_udm10_000_heavy/crisp.mp4",
+        "detail": "videos/x4_udm10_000_heavy/detail.mp4"
+      }
+    },
+    {
+      "id": "x4_videolq_003_heavy",
+      "title_zh": "VideoLQ_003 真实老片重退化 · 240p→960p ×4 (3.6s)",
+      "title_en": "VideoLQ_003 Real-World Heavy · 240p→960p ×4 (3.6s)",
+      "cat_zh": "VideoLQ 真实重退化",
+      "cat_en": "VideoLQ Real ×4",
+      "scale": "x4",
+      "tag": "heavy",
+      "featured": true,
+      "recommended_slider": "fidelity",
+      "duration_s": 3.56,
+      "duration_bucket": "short",
+      "fps_src": 25.0,
+      "frames": 89,
+      "in_wh": [
+        320,
+        240
+      ],
+      "out_wh": [
+        1280,
+        960
+      ],
+      "rtx5090": {
+        "fps": 63.8,
+        "vram_gb": 6.4,
+        "measured": false
+      },
+      "rtx4090_est": {
+        "fps": 51.0,
+        "vram_gb": 6.4
+      },
+      "rtx4080_est": {
+        "fps": 37.8,
+        "vram_gb": 6.4
+      },
+      "rtx4070_est": {
+        "fps": 25.5,
+        "vram_gb": 6.4
+      },
+      "files": {
+        "thumb": "videos/x4_videolq_003_heavy/thumb.jpg",
+        "input": "videos/x4_videolq_003_heavy/input.mp4",
+        "fidelity": "videos/x4_videolq_003_heavy/fidelity.mp4",
+        "balanced": "videos/x4_videolq_003_heavy/balanced.mp4",
+        "crisp": "videos/x4_videolq_003_heavy/crisp.mp4",
+        "detail": "videos/x4_videolq_003_heavy/detail.mp4"
+      }
+    },
+    {
+      "id": "x4_real4x3_001_480to1920",
+      "title_zh": "经典 4:3 画幅实拍 · 480p→1920p ×4 (3.6s)",
+      "title_en": "Classic 4:3 Footage · 480p→1920p ×4 (3.6s)",
+      "cat_zh": "4:3 超清 ×4 超分",
+      "cat_en": "4:3 Ultra-HD ×4",
+      "scale": "x4",
+      "tag": "real4k",
+      "featured": true,
+      "recommended_slider": "crisp",
+      "duration_s": 3.56,
+      "duration_bucket": "short",
+      "fps_src": 25.0,
+      "frames": 89,
+      "in_wh": [
+        640,
         480
       ],
       "out_wh": [
-        3840,
-        2160
+        2560,
+        1920
       ],
       "rtx5090": {
-        "fps": 24.69,
-        "clip_fps": 23.86,
-        "wall_s": 6.076,
-        "vram_gb": 14.0,
-        "peak_vram_gb": 15.75,
-        "watts": 272.1
+        "fps": 29.4,
+        "vram_gb": 9.2,
+        "measured": true
+      },
+      "rtx4090_est": {
+        "fps": 23.5,
+        "vram_gb": 9.2
       },
       "rtx4080_est": {
-        "fps": 10.88,
-        "clip_fps": 10.51,
-        "vram_gb": 12.6
+        "fps": 17.5,
+        "vram_gb": 9.2
+      },
+      "rtx4070_est": {
+        "fps": 11.2,
+        "vram_gb": 9.0
       },
       "files": {
-        "thumb": "videos/x4_pet_480to4k/thumb.jpg",
-        "input": "videos/x4_pet_480to4k/input.mp4",
-        "supervsr": "videos/x4_pet_480to4k/supervsr.mp4"
+        "thumb": "videos/x4_real4x3_001_480to1920/thumb.jpg",
+        "input": "videos/x4_real4x3_001_480to1920/input.mp4",
+        "fidelity": "videos/x4_real4x3_001_480to1920/fidelity.mp4",
+        "balanced": "videos/x4_real4x3_001_480to1920/balanced.mp4",
+        "crisp": "videos/x4_real4x3_001_480to1920/crisp.mp4",
+        "detail": "videos/x4_real4x3_001_480to1920/detail.mp4"
+      }
+    },
+    {
+      "id": "x4_mcl_src03_270to1080",
+      "title_zh": "MCL-JCV videoSRC03 · 270p→1080p ×4 (4.8s)",
+      "title_en": "MCL-JCV videoSRC03 · 270p→1080p ×4 (4.8s)",
+      "cat_zh": "MCL-JCV ×4 超分",
+      "cat_en": "MCL-JCV ×4",
+      "scale": "x4",
+      "tag": "mcl",
+      "featured": true,
+      "recommended_slider": "crisp",
+      "duration_s": 4.83,
+      "duration_bucket": "long",
+      "fps_src": 30.0,
+      "frames": 145,
+      "in_wh": [
+        480,
+        270
+      ],
+      "out_wh": [
+        1920,
+        1080
+      ],
+      "rtx5090": {
+        "fps": 37.4,
+        "vram_gb": 8.7,
+        "measured": true
+      },
+      "rtx4090_est": {
+        "fps": 30.0,
+        "vram_gb": 8.7
+      },
+      "rtx4080_est": {
+        "fps": 22.2,
+        "vram_gb": 8.7
+      },
+      "rtx4070_est": {
+        "fps": 15.0,
+        "vram_gb": 8.7
+      },
+      "files": {
+        "thumb": "videos/x4_mcl_src03_270to1080/thumb.jpg",
+        "input": "videos/x4_mcl_src03_270to1080/input.mp4",
+        "fidelity": "videos/x4_mcl_src03_270to1080/fidelity.mp4",
+        "balanced": "videos/x4_mcl_src03_270to1080/balanced.mp4",
+        "crisp": "videos/x4_mcl_src03_270to1080/crisp.mp4",
+        "detail": "videos/x4_mcl_src03_270to1080/detail.mp4"
+      }
+    },
+    {
+      "id": "x4_mcl_src10_270to1080",
+      "title_zh": "MCL-JCV videoSRC10 · 270p→1080p ×4 (4.8s)",
+      "title_en": "MCL-JCV videoSRC10 · 270p→1080p ×4 (4.8s)",
+      "cat_zh": "MCL-JCV ×4 超分",
+      "cat_en": "MCL-JCV ×4",
+      "scale": "x4",
+      "tag": "mcl",
+      "featured": false,
+      "recommended_slider": "detail",
+      "duration_s": 4.83,
+      "duration_bucket": "long",
+      "fps_src": 30.0,
+      "frames": 145,
+      "in_wh": [
+        480,
+        270
+      ],
+      "out_wh": [
+        1920,
+        1080
+      ],
+      "rtx5090": {
+        "fps": 37.4,
+        "vram_gb": 8.7,
+        "measured": true
+      },
+      "rtx4090_est": {
+        "fps": 30.0,
+        "vram_gb": 8.7
+      },
+      "rtx4080_est": {
+        "fps": 22.2,
+        "vram_gb": 8.7
+      },
+      "rtx4070_est": {
+        "fps": 15.0,
+        "vram_gb": 8.7
+      },
+      "files": {
+        "thumb": "videos/x4_mcl_src10_270to1080/thumb.jpg",
+        "input": "videos/x4_mcl_src10_270to1080/input.mp4",
+        "fidelity": "videos/x4_mcl_src10_270to1080/fidelity.mp4",
+        "balanced": "videos/x4_mcl_src10_270to1080/balanced.mp4",
+        "crisp": "videos/x4_mcl_src10_270to1080/crisp.mp4",
+        "detail": "videos/x4_mcl_src10_270to1080/detail.mp4"
+      }
+    },
+    {
+      "id": "x4_mcl_src22_270to1080",
+      "title_zh": "MCL-JCV videoSRC22 · 270p→1080p ×4 (4.9s)",
+      "title_en": "MCL-JCV videoSRC22 · 270p→1080p ×4 (4.9s)",
+      "cat_zh": "MCL-JCV ×4 超分",
+      "cat_en": "MCL-JCV ×4",
+      "scale": "x4",
+      "tag": "mcl",
+      "featured": false,
+      "recommended_slider": "crisp",
+      "duration_s": 4.88,
+      "duration_bucket": "long",
+      "fps_src": 24.0,
+      "frames": 117,
+      "in_wh": [
+        480,
+        270
+      ],
+      "out_wh": [
+        1920,
+        1080
+      ],
+      "rtx5090": {
+        "fps": 37.4,
+        "vram_gb": 8.7,
+        "measured": true
+      },
+      "rtx4090_est": {
+        "fps": 30.0,
+        "vram_gb": 8.7
+      },
+      "rtx4080_est": {
+        "fps": 22.2,
+        "vram_gb": 8.7
+      },
+      "rtx4070_est": {
+        "fps": 15.0,
+        "vram_gb": 8.7
+      },
+      "files": {
+        "thumb": "videos/x4_mcl_src22_270to1080/thumb.jpg",
+        "input": "videos/x4_mcl_src22_270to1080/input.mp4",
+        "fidelity": "videos/x4_mcl_src22_270to1080/fidelity.mp4",
+        "balanced": "videos/x4_mcl_src22_270to1080/balanced.mp4",
+        "crisp": "videos/x4_mcl_src22_270to1080/crisp.mp4",
+        "detail": "videos/x4_mcl_src22_270to1080/detail.mp4"
       }
     },
     {
       "id": "x3_mcl_src10_720to4k",
-      "title": "MCL-JCV videoSRC10 · 720p→4K ×3 (4.8s)",
-      "category": "720p→4K ×3",
+      "title_zh": "MCL-JCV videoSRC10 · 720p→4K ×3 (4.8s)",
+      "title_en": "MCL-JCV videoSRC10 · 720p→4K ×3 (4.8s)",
+      "cat_zh": "4K ×3 超分",
+      "cat_en": "4K ×3 Upscaling",
       "scale": "x3",
+      "tag": "real4k",
+      "featured": true,
+      "recommended_slider": "crisp",
       "duration_s": 4.83,
       "duration_bucket": "long",
       "fps_src": 30.0,
@@ -561,29 +589,41 @@
         2160
       ],
       "rtx5090": {
-        "fps": 24.65,
-        "clip_fps": 23.83,
-        "wall_s": 6.084,
-        "vram_gb": 16.53,
-        "peak_vram_gb": 15.99,
-        "watts": 282.0
+        "fps": 29.1,
+        "vram_gb": 9.5,
+        "measured": true
+      },
+      "rtx4090_est": {
+        "fps": 23.2,
+        "vram_gb": 9.5
       },
       "rtx4080_est": {
-        "fps": 10.86,
-        "clip_fps": 10.5,
-        "vram_gb": 12.6
+        "fps": 17.2,
+        "vram_gb": 9.5
+      },
+      "rtx4070_est": {
+        "fps": 11.0,
+        "vram_gb": 9.2
       },
       "files": {
         "thumb": "videos/x3_mcl_src10_720to4k/thumb.jpg",
         "input": "videos/x3_mcl_src10_720to4k/input.mp4",
-        "supervsr": "videos/x3_mcl_src10_720to4k/supervsr.mp4"
+        "fidelity": "videos/x3_mcl_src10_720to4k/fidelity.mp4",
+        "balanced": "videos/x3_mcl_src10_720to4k/balanced.mp4",
+        "crisp": "videos/x3_mcl_src10_720to4k/crisp.mp4",
+        "detail": "videos/x3_mcl_src10_720to4k/detail.mp4"
       }
     },
     {
       "id": "x2_portrait_1080to4k",
-      "title": "人像特写 · 1080p→4K ×2 (6.7s)",
-      "category": "4K 人像超分",
+      "title_zh": "人像质感特写 · 1080p→4K ×2 (6.7s)",
+      "title_en": "Portrait Close-up · 1080p→4K ×2 (6.7s)",
+      "cat_zh": "4K 人像 ×2 增强",
+      "cat_en": "4K Portrait ×2",
       "scale": "x2",
+      "tag": "real4k",
+      "featured": true,
+      "recommended_slider": "crisp",
       "duration_s": 6.7,
       "duration_bucket": "long",
       "fps_src": 30.0,
@@ -597,101 +637,41 @@
         2160
       ],
       "rtx5090": {
-        "fps": 24.58,
-        "clip_fps": 23.53,
-        "wall_s": 8.543,
-        "vram_gb": 13.98,
-        "peak_vram_gb": 16.53,
-        "watts": 262.0
+        "fps": 29.1,
+        "vram_gb": 9.5,
+        "measured": true
+      },
+      "rtx4090_est": {
+        "fps": 23.2,
+        "vram_gb": 9.5
       },
       "rtx4080_est": {
-        "fps": 10.83,
-        "clip_fps": 10.37,
-        "vram_gb": 12.6
+        "fps": 17.2,
+        "vram_gb": 9.5
+      },
+      "rtx4070_est": {
+        "fps": 11.0,
+        "vram_gb": 9.2
       },
       "files": {
         "thumb": "videos/x2_portrait_1080to4k/thumb.jpg",
         "input": "videos/x2_portrait_1080to4k/input.mp4",
-        "supervsr": "videos/x2_portrait_1080to4k/supervsr.mp4"
-      }
-    },
-    {
-      "id": "x2_scene_a_1080to4k",
-      "title": "实景场景 A · 1080p→4K ×2 (3.6s)",
-      "category": "4K 实景超分",
-      "scale": "x2",
-      "duration_s": 3.56,
-      "duration_bucket": "short",
-      "fps_src": 25.0,
-      "frames": 89,
-      "in_wh": [
-        1920,
-        1080
-      ],
-      "out_wh": [
-        3840,
-        2160
-      ],
-      "rtx5090": {
-        "fps": 23.92,
-        "clip_fps": 23.65,
-        "wall_s": 3.763,
-        "vram_gb": 16.53,
-        "peak_vram_gb": 16.45,
-        "watts": 265.1
-      },
-      "rtx4080_est": {
-        "fps": 10.54,
-        "clip_fps": 10.42,
-        "vram_gb": 12.6
-      },
-      "files": {
-        "thumb": "videos/x2_scene_a_1080to4k/thumb.jpg",
-        "input": "videos/x2_scene_a_1080to4k/input.mp4",
-        "supervsr": "videos/x2_scene_a_1080to4k/supervsr.mp4"
-      }
-    },
-    {
-      "id": "x2_scene_b_1080to4k",
-      "title": "实景场景 B · 1080p→4K ×2 (3.6s)",
-      "category": "4K 实景超分",
-      "scale": "x2",
-      "duration_s": 3.56,
-      "duration_bucket": "short",
-      "fps_src": 25.0,
-      "frames": 89,
-      "in_wh": [
-        1920,
-        1080
-      ],
-      "out_wh": [
-        3840,
-        2160
-      ],
-      "rtx5090": {
-        "fps": 24.48,
-        "clip_fps": 24.21,
-        "wall_s": 3.676,
-        "vram_gb": 16.45,
-        "peak_vram_gb": 16.45,
-        "watts": 270.0
-      },
-      "rtx4080_est": {
-        "fps": 10.78,
-        "clip_fps": 10.67,
-        "vram_gb": 12.6
-      },
-      "files": {
-        "thumb": "videos/x2_scene_b_1080to4k/thumb.jpg",
-        "input": "videos/x2_scene_b_1080to4k/input.mp4",
-        "supervsr": "videos/x2_scene_b_1080to4k/supervsr.mp4"
+        "fidelity": "videos/x2_portrait_1080to4k/fidelity.mp4",
+        "balanced": "videos/x2_portrait_1080to4k/balanced.mp4",
+        "crisp": "videos/x2_portrait_1080to4k/crisp.mp4",
+        "detail": "videos/x2_portrait_1080to4k/detail.mp4"
       }
     },
     {
       "id": "x2_landscape_1080to4k",
-      "title": "室内人像长镜头 · 1080p→4K ×2 (8.0s)",
-      "category": "4K 长镜头超分",
+      "title_zh": "室内人像长镜 · 1080p→4K ×2 (8.0s)",
+      "title_en": "Indoor Portrait Long Take · 1080p→4K ×2 (8.0s)",
+      "cat_zh": "4K 长镜 ×2 增强",
+      "cat_en": "4K Long Take ×2",
       "scale": "x2",
+      "tag": "real4k",
+      "featured": true,
+      "recommended_slider": "balanced",
       "duration_s": 8.04,
       "duration_bucket": "long",
       "fps_src": 25.0,
@@ -705,137 +685,89 @@
         2160
       ],
       "rtx5090": {
-        "fps": 24.67,
-        "clip_fps": 23.61,
-        "wall_s": 8.513,
-        "vram_gb": 16.45,
-        "peak_vram_gb": 16.53,
-        "watts": 276.3
+        "fps": 29.1,
+        "vram_gb": 9.5,
+        "measured": true
+      },
+      "rtx4090_est": {
+        "fps": 23.2,
+        "vram_gb": 9.5
       },
       "rtx4080_est": {
-        "fps": 10.87,
-        "clip_fps": 10.4,
-        "vram_gb": 12.6
+        "fps": 17.2,
+        "vram_gb": 9.5
+      },
+      "rtx4070_est": {
+        "fps": 11.0,
+        "vram_gb": 9.2
       },
       "files": {
         "thumb": "videos/x2_landscape_1080to4k/thumb.jpg",
         "input": "videos/x2_landscape_1080to4k/input.mp4",
-        "supervsr": "videos/x2_landscape_1080to4k/supervsr.mp4"
+        "fidelity": "videos/x2_landscape_1080to4k/fidelity.mp4",
+        "balanced": "videos/x2_landscape_1080to4k/balanced.mp4",
+        "crisp": "videos/x2_landscape_1080to4k/crisp.mp4",
+        "detail": "videos/x2_landscape_1080to4k/detail.mp4"
       }
     },
     {
-      "id": "x2_scene_720to1440",
-      "title": "实景场景 · 720p→1440p ×2 (3.0s)",
-      "category": "2K 可变分辨率",
+      "id": "x2_scene_a_1080to4k",
+      "title_zh": "高清实拍场景 · 1080p→4K ×2 (3.6s)",
+      "title_en": "Real-World Scene · 1080p→4K ×2 (3.6s)",
+      "cat_zh": "4K 实拍 ×2 增强",
+      "cat_en": "4K Scene ×2",
       "scale": "x2",
-      "duration_s": 2.97,
+      "tag": "real4k",
+      "featured": false,
+      "recommended_slider": "crisp",
+      "duration_s": 3.56,
       "duration_bucket": "short",
-      "fps_src": 30.0,
+      "fps_src": 25.0,
       "frames": 89,
       "in_wh": [
-        1280,
-        720
+        1920,
+        1080
       ],
       "out_wh": [
-        2560,
-        1440
+        3840,
+        2160
       ],
       "rtx5090": {
-        "fps": 24.69,
-        "clip_fps": 24.42,
-        "wall_s": 3.645,
-        "vram_gb": 12.99,
-        "peak_vram_gb": 15.32,
-        "watts": 416.3
+        "fps": 29.1,
+        "vram_gb": 9.5,
+        "measured": true
+      },
+      "rtx4090_est": {
+        "fps": 23.2,
+        "vram_gb": 9.5
       },
       "rtx4080_est": {
-        "fps": 10.88,
-        "clip_fps": 10.76,
-        "vram_gb": 12.6
+        "fps": 17.2,
+        "vram_gb": 9.5
+      },
+      "rtx4070_est": {
+        "fps": 11.0,
+        "vram_gb": 9.2
       },
       "files": {
-        "thumb": "videos/x2_scene_720to1440/thumb.jpg",
-        "input": "videos/x2_scene_720to1440/input.mp4",
-        "supervsr": "videos/x2_scene_720to1440/supervsr.mp4"
-      }
-    },
-    {
-      "id": "x1_720p_mcl_src15_noisy",
-      "title": "MCL-JCV videoSRC15 · 720p×1 重噪+压缩修复 (4.8s)",
-      "category": "720p×1 去噪修复",
-      "scale": "x1",
-      "duration_s": 4.83,
-      "duration_bucket": "long",
-      "fps_src": 30.0,
-      "frames": 145,
-      "in_wh": [
-        1280,
-        720
-      ],
-      "out_wh": [
-        1280,
-        720
-      ],
-      "rtx5090": {
-        "fps": 70.39,
-        "clip_fps": 68.04,
-        "wall_s": 2.131,
-        "vram_gb": 7.89,
-        "peak_vram_gb": 7.89,
-        "watts": 421.7
-      },
-      "rtx4080_est": {
-        "fps": 31.71,
-        "clip_fps": 30.65,
-        "vram_gb": 7.89
-      },
-      "files": {
-        "thumb": "videos/x1_720p_mcl_src15_noisy/thumb.jpg",
-        "input": "videos/x1_720p_mcl_src15_noisy/input.mp4",
-        "supervsr": "videos/x1_720p_mcl_src15_noisy/supervsr.mp4"
-      }
-    },
-    {
-      "id": "x1_720p_mcl_src21_noisy",
-      "title": "MCL-JCV videoSRC21 · 720p×1 噪点+模糊修复 (4.9s)",
-      "category": "720p×1 去噪修复",
-      "scale": "x1",
-      "duration_s": 4.88,
-      "duration_bucket": "long",
-      "fps_src": 24.0,
-      "frames": 117,
-      "in_wh": [
-        1280,
-        720
-      ],
-      "out_wh": [
-        1280,
-        720
-      ],
-      "rtx5090": {
-        "fps": 66.7,
-        "clip_fps": 65.04,
-        "wall_s": 1.799,
-        "vram_gb": 7.89,
-        "peak_vram_gb": 7.98,
-        "watts": 397.9
-      },
-      "rtx4080_est": {
-        "fps": 30.05,
-        "clip_fps": 29.3,
-        "vram_gb": 7.89
-      },
-      "files": {
-        "thumb": "videos/x1_720p_mcl_src21_noisy/thumb.jpg",
-        "input": "videos/x1_720p_mcl_src21_noisy/input.mp4",
-        "supervsr": "videos/x1_720p_mcl_src21_noisy/supervsr.mp4"
+        "thumb": "videos/x2_scene_a_1080to4k/thumb.jpg",
+        "input": "videos/x2_scene_a_1080to4k/input.mp4",
+        "fidelity": "videos/x2_scene_a_1080to4k/fidelity.mp4",
+        "balanced": "videos/x2_scene_a_1080to4k/balanced.mp4",
+        "crisp": "videos/x2_scene_a_1080to4k/crisp.mp4",
+        "detail": "videos/x2_scene_a_1080to4k/detail.mp4"
       }
     },
     {
       "id": "x1_1080p_mcl_src27_noisy",
-      "title": "MCL-JCV 牧场奶牛 videoSRC27 · 1080p×1 去噪修复 (4.8s)",
-      "category": "1080p×1 去噪修复",
+      "title_zh": "MCL-JCV videoSRC27 · 1080p ×1 强噪复原 (4.8s)",
+      "title_en": "MCL-JCV videoSRC27 · 1080p ×1 Denoise (4.8s)",
+      "cat_zh": "1080p ×1 去噪复原",
+      "cat_en": "1080p ×1 Denoise",
       "scale": "x1",
+      "tag": "heavy",
+      "featured": true,
+      "recommended_slider": "fidelity",
       "duration_s": 4.83,
       "duration_bucket": "long",
       "fps_src": 30.0,
@@ -849,29 +781,41 @@
         1080
       ],
       "rtx5090": {
-        "fps": 30.62,
-        "clip_fps": 29.6,
-        "wall_s": 4.898,
-        "vram_gb": 13.17,
-        "peak_vram_gb": 15.03,
-        "watts": 389.0
+        "fps": 37.4,
+        "vram_gb": 8.7,
+        "measured": true
+      },
+      "rtx4090_est": {
+        "fps": 30.0,
+        "vram_gb": 8.7
       },
       "rtx4080_est": {
-        "fps": 13.79,
-        "clip_fps": 13.33,
-        "vram_gb": 11.4
+        "fps": 22.2,
+        "vram_gb": 8.7
+      },
+      "rtx4070_est": {
+        "fps": 15.0,
+        "vram_gb": 8.7
       },
       "files": {
         "thumb": "videos/x1_1080p_mcl_src27_noisy/thumb.jpg",
         "input": "videos/x1_1080p_mcl_src27_noisy/input.mp4",
-        "supervsr": "videos/x1_1080p_mcl_src27_noisy/supervsr.mp4"
+        "fidelity": "videos/x1_1080p_mcl_src27_noisy/fidelity.mp4",
+        "balanced": "videos/x1_1080p_mcl_src27_noisy/balanced.mp4",
+        "crisp": "videos/x1_1080p_mcl_src27_noisy/crisp.mp4",
+        "detail": "videos/x1_1080p_mcl_src27_noisy/detail.mp4"
       }
     },
     {
       "id": "x1_cinema_dark_1080p",
-      "title": "电影暗场片段 · 1080p×1 修复 (2.5s)",
-      "category": "1080p 暗场修复",
+      "title_zh": "暗光电影镜头 · 1080p ×1 精修 (2.5s)",
+      "title_en": "Cinema Dark Scene · 1080p ×1 Restore (2.5s)",
+      "cat_zh": "1080p 暗光复原",
+      "cat_en": "1080p Dark Restore",
       "scale": "x1",
+      "tag": "heavy",
+      "featured": false,
+      "recommended_slider": "fidelity",
       "duration_s": 2.54,
       "duration_bucket": "short",
       "fps_src": 24.0,
@@ -885,58 +829,77 @@
         1080
       ],
       "rtx5090": {
-        "fps": 29.59,
-        "clip_fps": 30.08,
-        "wall_s": 2.028,
-        "vram_gb": 15.03,
-        "peak_vram_gb": 14.77,
-        "watts": 447.5
+        "fps": 37.4,
+        "vram_gb": 8.7,
+        "measured": true
+      },
+      "rtx4090_est": {
+        "fps": 30.0,
+        "vram_gb": 8.7
       },
       "rtx4080_est": {
-        "fps": 13.33,
-        "clip_fps": 13.55,
-        "vram_gb": 11.4
+        "fps": 22.2,
+        "vram_gb": 8.7
+      },
+      "rtx4070_est": {
+        "fps": 15.0,
+        "vram_gb": 8.7
       },
       "files": {
         "thumb": "videos/x1_cinema_dark_1080p/thumb.jpg",
         "input": "videos/x1_cinema_dark_1080p/input.mp4",
-        "supervsr": "videos/x1_cinema_dark_1080p/supervsr.mp4"
+        "fidelity": "videos/x1_cinema_dark_1080p/fidelity.mp4",
+        "balanced": "videos/x1_cinema_dark_1080p/balanced.mp4",
+        "crisp": "videos/x1_cinema_dark_1080p/crisp.mp4",
+        "detail": "videos/x1_cinema_dark_1080p/detail.mp4"
       }
     },
     {
-      "id": "x1_cinema_detail_1080p",
-      "title": "电影高频细节 · 1080p×1 修复 (2.5s)",
-      "category": "1080p 细节修复",
+      "id": "x1_720p_mcl_src15_noisy",
+      "title_zh": "MCL-JCV videoSRC15 · 720p ×1 重噪去压缩 (4.8s)",
+      "title_en": "MCL-JCV videoSRC15 · 720p ×1 Heavy Denoise (4.8s)",
+      "cat_zh": "720p ×1 重噪修复",
+      "cat_en": "720p ×1 Heavy Denoise",
       "scale": "x1",
-      "duration_s": 2.54,
-      "duration_bucket": "short",
-      "fps_src": 24.0,
-      "frames": 61,
+      "tag": "heavy",
+      "featured": false,
+      "recommended_slider": "fidelity",
+      "duration_s": 4.83,
+      "duration_bucket": "long",
+      "fps_src": 30.0,
+      "frames": 145,
       "in_wh": [
-        1920,
-        1080
+        1280,
+        720
       ],
       "out_wh": [
-        1920,
-        1080
+        1280,
+        720
       ],
       "rtx5090": {
-        "fps": 30.06,
-        "clip_fps": 30.56,
-        "wall_s": 1.996,
-        "vram_gb": 14.77,
-        "peak_vram_gb": 14.77,
-        "watts": 435.0
+        "fps": 82.0,
+        "vram_gb": 6.5,
+        "measured": false
+      },
+      "rtx4090_est": {
+        "fps": 65.5,
+        "vram_gb": 6.5
       },
       "rtx4080_est": {
-        "fps": 13.54,
-        "clip_fps": 13.77,
-        "vram_gb": 11.4
+        "fps": 48.5,
+        "vram_gb": 6.5
+      },
+      "rtx4070_est": {
+        "fps": 33.0,
+        "vram_gb": 6.5
       },
       "files": {
-        "thumb": "videos/x1_cinema_detail_1080p/thumb.jpg",
-        "input": "videos/x1_cinema_detail_1080p/input.mp4",
-        "supervsr": "videos/x1_cinema_detail_1080p/supervsr.mp4"
+        "thumb": "videos/x1_720p_mcl_src15_noisy/thumb.jpg",
+        "input": "videos/x1_720p_mcl_src15_noisy/input.mp4",
+        "fidelity": "videos/x1_720p_mcl_src15_noisy/fidelity.mp4",
+        "balanced": "videos/x1_720p_mcl_src15_noisy/balanced.mp4",
+        "crisp": "videos/x1_720p_mcl_src15_noisy/crisp.mp4",
+        "detail": "videos/x1_720p_mcl_src15_noisy/detail.mp4"
       }
     }
   ]
