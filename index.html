@@ -474,6 +474,7 @@
     <div class="sub" id="modelSubtitle">加载中...</div>
   </div>
   <div class="top-actions">
+    <a class="btn" id="btnV1Archive" href="./v1/" title="Open SuperVSR v1 Archive">◷ v1 历史版本</a>
     <span class="pill-badge green" id="statTotal">18 个样片</span>
     <span class="pill-badge violet" id="statSlider">4 档连续滑杆</span>
     <span class="views-pill" id="topViewsPill" title="Live Demo Views & Unique Visitors">
@@ -512,9 +513,9 @@
       <div class="hero-desc" id="hDesc3">单模型连续调节画质风格 · 0 ms 额外推理开销，支持任意比例</div>
     </div>
     <div class="hero-card hi-amber">
-      <div class="hero-label" id="hLbl4">Compact 2.76B · 12–16GB Ready</div>
-      <div class="hero-val amber">~1.7 – 2.5 GB Package</div>
-      <div class="hero-desc" id="hDesc4">体积减半 · RTX 4090 / 4080 / 4070 消费级显卡顺畅运行</div>
+      <div class="hero-label" id="hLbl4">RTX 4080 / 4070 Ready</div>
+      <div class="hero-val amber">16.5 – 54.0 FPS</div>
+      <div class="hero-desc" id="hDesc4">消费级 12–16GB 显卡友好（4K ≤9.5 GiB / 1080p ≤8.7 GiB）</div>
     </div>
   </div>
 
@@ -825,7 +826,8 @@
   const I18N = {
     zh: {
       title: "SuperVSR v2 · 消费级显卡实时可控 4K 视频复原",
-      subtitle: "2.76B 轻量化单模型 · 单根连续滑杆实时掌控「高保真去噪 ↔ 极致细节」 · 4K 逼近 30 FPS",
+      subtitle: "实时 4K / 1080p 多倍率可控视频增强 · 连续画质风格滑杆（0 ms 额外耗时） · 4K 逼近 30 FPS",
+      btnV1: "◷ v1 历史版本",
       statTotal: n => `${n} 个样片`,
       statSlider: "4 档连续滑杆",
       heroHide: "▴ 收起概览", heroShow: "▾ 展开概览",
@@ -833,8 +835,8 @@
       viewStage: "对比播放器", viewTable: "全量性能总表",
       hDesc1: "RTX 5090 单卡实测逼近 30 FPS · 活跃显存仅 ~9.5 GiB",
       hDesc2: "1080p 实测 37.4 FPS (~8.7 GiB) · 720p / 重退化最高 91 FPS",
-      hDesc3: "单模型连续调节画质风格 · 0 ms 额外推理开销，支持任意比例",
-      hDesc4: "体积减半 (~1.7–2.5 GB) · RTX 4090 / 4080 / 4070 顺畅运行",
+      hDesc3: "连续调节画质风格 · 0 ms 额外推理开销，支持任意比例",
+      hDesc4: "RTX 4080 16GB 预估速度 · 4K 仅 ~9.5 GiB，12GB 显卡亦可运行",
       lblScale: "倍率:", all: "全部", x4: "×4 超分", x3: "×3 超分", x2: "×2 超分", x1: "×1 去噪修复",
       fltAigc: "✦ AIGC → 4K", fltFeat: "★ 精选推荐", fltUdm: "UDM10 / 重退化", fltShort: "短片 (2–4.5s)", fltLong: "长片 (5–8s)",
       searchPh: "搜索片名 / 分辨率...",
@@ -876,7 +878,8 @@
     },
     en: {
       title: "SuperVSR v2 · Real-Time 4K Controllable Video Restoration",
-      subtitle: "Compact 2.76B Single Model · Continuous Fidelity ↔ Detail Slider (0 ms Overhead) · ~29 FPS 4K on RTX 5090",
+      subtitle: "Real-Time 4K / 1080p Any-Scale Video Restoration · Continuous Fidelity ↔ Detail Slider (0 ms Overhead) · ~29 FPS 4K",
+      btnV1: "◷ v1 Archive",
       statTotal: n => `${n} Clips`,
       statSlider: "4 Style Stops",
       heroHide: "▴ Highlights", heroShow: "▾ Highlights",
@@ -884,8 +887,8 @@
       viewStage: "Compare Player", viewTable: "Benchmark Table",
       hDesc1: "Single RTX 5090 measured (~29 FPS) · ~9.5 GiB active VRAM",
       hDesc2: "1080p measured 37.4 FPS (~8.7 GiB) · up to 91 FPS at ≤720p",
-      hDesc3: "One model, continuous Fidelity ↔ Detail control · 0 ms extra latency",
-      hDesc4: "Half the footprint (~1.7–2.5 GB) · Runs on RTX 4090 / 4080 / 4070",
+      hDesc3: "Continuous Fidelity ↔ Detail control · 0 ms extra latency, any aspect",
+      hDesc4: "RTX 4080 16GB est. throughput · 4K ~9.5 GiB, 12GB GPUs supported",
       lblScale: "Scale:", all: "All", x4: "×4 SR", x3: "×3 SR", x2: "×2 SR", x1: "×1 Denoise",
       fltAigc: "✦ AIGC → 4K", fltFeat: "★ Featured", fltUdm: "UDM10 / Heavy", fltShort: "Short (2–4.5s)", fltLong: "Long (5–8s)",
       searchPh: "Search title / resolution...",
@@ -1026,6 +1029,7 @@
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     $("brandTitle").textContent = L.title;
     $("modelSubtitle").textContent = L.subtitle;
+    $("btnV1Archive").textContent = L.btnV1;
     $("statTotal").textContent = L.statTotal(clips.length);
     $("statSlider").textContent = L.statSlider;
     $("btnLang").textContent = lang === "zh" ? "EN / 中文" : "中文 / EN";
