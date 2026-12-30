@@ -1,5 +1,5 @@
 name: Deploy SuperVSR Showcase to GitHub Pages
-# Deploy trigger v10 (2026-12-30: SuperVSR v2 release — 18 clips with continuous 4-stop style slider)
+# Deploy trigger v11 (2026-12-30: pure performance metrics + restore v1 archive at /v1/)
 
 on:
   push:
